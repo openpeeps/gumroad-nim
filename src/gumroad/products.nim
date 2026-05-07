@@ -173,7 +173,7 @@ type
   GumroadProductNew* = object
     case native_type*: GumroadProductType ## Type of the product
     of productMembership:
-      subscription_duration: Option[GumroadSubscriptionDuration]
+      subscription_duration*: Option[GumroadSubscriptionDuration]
         ## Duration of the subscription if the product is a subscription
     else: discard
     name*: string
@@ -190,9 +190,9 @@ type
       ## Suggested price in cents for pay-what-you-want products
     max_purchase_count*: Option[int]
       ## Maximum number of purchases allowed for the product
-    taxonomy_id: Option[string]
+    taxonomy_id*: Option[string]
       ## Optional taxonomy ID to categorize the product
-    tags: Option[seq[string]]
+    tags*: Option[seq[string]]
       ## Optional list of tags to associate with the product
     custom_summary*: Option[string]
       ## Optional custom summary text for the product
@@ -200,8 +200,7 @@ type
       ## Optional rich content sections for the product description
       ## Each section is a ProseMirror document with its own title and description, allowing
       ## for more complex formatting than a single HTML string.
-    
-    # files: ??? not sure how to represent these yet
+    # files*: ??? not sure how to represent these yet
 
 proc postProduct*(client: GumroadClient, product: GumroadProductNew): Future[GumroadProduct] {.async.} =
   ## Creates a new product with the specified type.
