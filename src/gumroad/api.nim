@@ -35,12 +35,12 @@ type
 
   GumroadClient* = ref object
     baseUri: string
-      # The base URI for the Paddle API
+      # The base URI for the Gumroad API
     api_key: string
-      # The API key used for authentication with the Paddle service
+      # The API key used for authentication with the Gumroad service
     client: AsyncHttpClient
       # The underlying HTTP client used for making requests to the
-      # Paddle service
+      # Gumroad service
     accessToken: Option[string]
       # OAuth access token
     refreshToken: Option[string]
