@@ -1,0 +1,3 @@
+nimTitle	earnings	gumroad/earnings.html	module gumroad/earnings		0
+nim	GumroadApiResponseEarnings	gumroad/earnings.html#GumroadApiResponseEarnings	object GumroadApiResponseEarnings		10
+nim	getEarnings	gumroad/earnings.html#getEarnings,GumroadClient,int	proc getEarnings(client: GumroadClient; year: int): Future[GumroadApiResponseEarnings]		20

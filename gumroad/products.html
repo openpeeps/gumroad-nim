@@ -61,22 +61,34 @@
   <details open>
     <summary><a class="reference reference-toplevel" href="#7" id="57">Types</a></summary>
     <ul class="simple simple-toc-section">
-      <li><a class="reference" href="#GumroadApiResponseDeleteProductCustomField" title="GumroadApiResponseDeleteProductCustomField = object
+      <li><a class="reference" href="#GumroadApiResponseDeleteOfferCode" title="GumroadApiResponseDeleteOfferCode = object
+  success*: bool
+  message*: string">GumroadApiResponseDeleteOfferCode</a></li>
+<li><a class="reference" href="#GumroadApiResponseDeleteProductCustomField" title="GumroadApiResponseDeleteProductCustomField = object
   success*: bool
   message*: string">GumroadApiResponseDeleteProductCustomField</a></li>
+<li><a class="reference" href="#GumroadApiResponseOfferCode" title="GumroadApiResponseOfferCode = object
+  success*: bool
+  offer_code*: GumroadOfferCode">GumroadApiResponseOfferCode</a></li>
+<li><a class="reference" href="#GumroadApiResponseOfferCodes" title="GumroadApiResponseOfferCodes = object
+  success*: bool
+  offer_codes*: seq[GumroadOfferCode]">GumroadApiResponseOfferCodes</a></li>
 <li><a class="reference" href="#GumroadApiResponseProduct" title="GumroadApiResponseProduct = object
   success*: bool
-  products*: seq[GumroadProduct]">GumroadApiResponseProduct</a></li>
-<li><a class="reference" href="#GumroadApiResponseProductCovers" title="GumroadApiResponseProductCovers = object
+  product*: GumroadProduct">GumroadApiResponseProduct</a></li>
+<li><a class="reference" href="#GumroadApiResponseProducts" title="GumroadApiResponseProducts = object
+  success*: bool
+  products*: seq[GumroadProduct]">GumroadApiResponseProducts</a></li>
+<li><a class="reference" href="#GumroadApiResponseProductsCovers" title="GumroadApiResponseProductsCovers = object
   success*: bool
   covers*: seq[GumroadProductCover]
-  main_cover_id*: Option[string]">GumroadApiResponseProductCovers</a></li>
-<li><a class="reference" href="#GumroadApiResponseProductCustomField" title="GumroadApiResponseProductCustomField = object
+  main_cover_id*: Option[string]">GumroadApiResponseProductsCovers</a></li>
+<li><a class="reference" href="#GumroadApiResponseProductsCustomField" title="GumroadApiResponseProductsCustomField = object
   success*: bool
-  custom_field*: GumroadProductCustomField">GumroadApiResponseProductCustomField</a></li>
-<li><a class="reference" href="#GumroadApiResponseProductCustomFields" title="GumroadApiResponseProductCustomFields = object
+  custom_field*: GumroadProductCustomField">GumroadApiResponseProductsCustomField</a></li>
+<li><a class="reference" href="#GumroadApiResponseProductsCustomFields" title="GumroadApiResponseProductsCustomFields = object
   success*: bool
-  custom_fields*: seq[GumroadProductCustomField]">GumroadApiResponseProductCustomFields</a></li>
+  custom_fields*: seq[GumroadProductCustomField]">GumroadApiResponseProductsCustomFields</a></li>
 <li><a class="reference" href="#GumroadCurrency" title="GumroadCurrency = enum
   usd,                      ## US Dollar
   gbp,                      ## British Pound
@@ -97,6 +109,14 @@
   krw,                      ## South Korean Won
   pln,                      ## Polish Zloty
   czk                        ## Czech Koruna">GumroadCurrency</a></li>
+<li><a class="reference" href="#GumroadOfferCode" title="GumroadOfferCode = object
+  id*: string
+  name*: string
+  amount_cents*: Option[int]
+  percent_off*: Option[int]
+  max_purchase_count*: Option[int]
+  universal*: Option[bool]
+  times_used*: Option[int]">GumroadOfferCode</a></li>
 <li><a class="reference" href="#GumroadProduct" title="GumroadProduct = object
   custom_permalink*: Option[string] ## Custom URL slug for the product
   custom_receipt*: Option[string] ## Custom receipt text
@@ -131,10 +151,36 @@
   name*: string
   required*: string
   variant*: Option[string]">GumroadProductCustomField</a></li>
+<li><a class="reference" href="#GumroadProductNew" title="GumroadProductNew = object
+  case native_type*: GumroadProductType ## Type of the product
+  of productMembership:
+    subscription_duration*: Option[GumroadSubscriptionDuration] ## Duration of the subscription if the product is a subscription
+  else:
+    nil
+  name*: string              ## Name of the product
+  description*: Option[HTMLContent] ## Optional, HTML-formatted description of the product
+  price*: int64              ## Price of the product in cents (e.g., 1000 for $10.00)
+  price_currency_type*: GumroadCurrency ## Currency code for the product price (e.g., &quot;USD&quot;)
+  customizable_price*: Option[bool] ## Whether the product has a customizable price (Pay-what-you-want)
+  suggested_price_cents*: Option[int64] ## Suggested price in cents for pay-what-you-want products
+  max_purchase_count*: Option[int] ## Maximum number of purchases allowed for the product
+  taxonomy_id*: Option[string] ## Optional taxonomy ID to categorize the product
+  tags*: Option[seq[string]] ## Optional list of tags to associate with the product
+  custom_summary*: Option[string] ## Optional custom summary text for the product
+  rich_content*: Option[seq[ProseMirrorDocument]] ## Optional rich content sections for the product description
+                                                  ## Each section is a ProseMirror document with its own title and description, allowing
+                                                  ## for more complex formatting than a single HTML string.">GumroadProductNew</a></li>
+<li><a class="reference" href="#GumroadProductType" title="GumroadProductType = enum
+  productDigital = &quot;digital&quot;, productCourse = &quot;course&quot;, productEbook = &quot;ebook&quot;,
+  productMembership = &quot;membership&quot;, productBundle = &quot;bundle&quot;,
+  productCoffee = &quot;coffee&quot;, productCall = &quot;call&quot;,
+  productCommission = &quot;commission&quot;">GumroadProductType</a></li>
 <li><a class="reference" href="#GumroadSubscriptionDuration" title="GumroadSubscriptionDuration = enum
   durationMonthly = &quot;monthly&quot;, durationQuarterly = &quot;quarterly&quot;,
   durationBiannually = &quot;biannually&quot;, durationAnnually = &quot;annually&quot;,
   durationEveryTwoYears = &quot;every_two_years&quot;">GumroadSubscriptionDuration</a></li>
+<li><a class="reference" href="#HTMLContent" title="HTMLContent = string">HTMLContent</a></li>
+<li><a class="reference" href="#ProseMirrorDocument" title="ProseMirrorDocument = object">ProseMirrorDocument</a></li>
 
     </ul>
   </details>
@@ -143,10 +189,16 @@
   <details open>
     <summary><a class="reference reference-toplevel" href="#12" id="62">Procs</a></summary>
     <ul class="simple simple-toc-section">
-      <ul class="simple nested-toc-section">deleteProductCover
+      <ul class="simple nested-toc-section">deleteOfferCode
+  <li><a class="reference" href="#deleteOfferCode%2CGumroadClient%2Cstring%2Cstring" title="deleteOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseDeleteOfferCode]">deleteOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseDeleteOfferCode]</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">deleteProductCover
   <li><a class="reference" href="#deleteProductCover%2CGumroadClient%2Cstring%2Cstring" title="deleteProductCover(client: GumroadClient; productId, coverId: string): Future[
-    GumroadApiResponseProductCovers]">deleteProductCover(client: GumroadClient; productId, coverId: string): Future[
-    GumroadApiResponseProductCovers]</a></li>
+    GumroadApiResponseProductsCovers]">deleteProductCover(client: GumroadClient; productId, coverId: string): Future[
+    GumroadApiResponseProductsCovers]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">deleteProductCustomField
@@ -155,46 +207,86 @@
     GumroadApiResponseDeleteProductCustomField]</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">getOfferCode
+  <li><a class="reference" href="#getOfferCode%2CGumroadClient%2Cstring%2Cstring" title="getOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseOfferCode]">getOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseOfferCode]</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">getOfferCodes
+  <li><a class="reference" href="#getOfferCodes%2CGumroadClient%2Cstring" title="getOfferCodes(client: GumroadClient; productId: string): Future[
+    GumroadApiResponseOfferCodes]">getOfferCodes(client: GumroadClient; productId: string): Future[
+    GumroadApiResponseOfferCodes]</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">getProduct
+  <li><a class="reference" href="#getProduct%2CGumroadClient%2Cstring" title="getProduct(client: GumroadClient; productId: string): Future[GumroadProduct]">getProduct(client: GumroadClient; productId: string): Future[GumroadProduct]</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">getProductCustomFields
   <li><a class="reference" href="#getProductCustomFields%2CGumroadClient%2Cstring" title="getProductCustomFields(client: GumroadClient; productId: string): Future[
-    GumroadApiResponseProductCustomFields]">getProductCustomFields(client: GumroadClient; productId: string): Future[
-    GumroadApiResponseProductCustomFields]</a></li>
+    GumroadApiResponseProductsCustomFields]">getProductCustomFields(client: GumroadClient; productId: string): Future[
+    GumroadApiResponseProductsCustomFields]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">getProducts
-  <li><a class="reference" href="#getProducts%2CGumroadClient" title="getProducts(client: GumroadClient): Future[GumroadApiResponseProduct]">getProducts(client: GumroadClient): Future[GumroadApiResponseProduct]</a></li>
+  <li><a class="reference" href="#getProducts%2CGumroadClient" title="getProducts(client: GumroadClient): Future[GumroadApiResponseProducts]">getProducts(client: GumroadClient): Future[GumroadApiResponseProducts]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">isEmpty
-  <li><a class="reference" href="#isEmpty%2CGumroadApiResponseProduct" title="isEmpty(res: GumroadApiResponseProduct): bool">isEmpty(res: GumroadApiResponseProduct): bool</a></li>
+  <li><a class="reference" href="#isEmpty%2CGumroadApiResponseProducts" title="isEmpty(res: GumroadApiResponseProducts): bool">isEmpty(res: GumroadApiResponseProducts): bool</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">len
-  <li><a class="reference" href="#len%2CGumroadApiResponseProduct" title="len(res: GumroadApiResponseProduct): int">len(res: GumroadApiResponseProduct): int</a></li>
+  <li><a class="reference" href="#len%2CGumroadApiResponseProducts" title="len(res: GumroadApiResponseProducts): int">len(res: GumroadApiResponseProducts): int</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">postOfferCode
+  <li><a class="reference" href="#postOfferCode%2CGumroadClient%2Cstring%2Cstring%2Cint%2COption%5Bstring%5D%2COption%5Bint%5D%2COption%5Bbool%5D" title="postOfferCode(client: GumroadClient; productId, name: string; amountOff: int;
+              offerType: Option[string] = none(string);
+              maxPurchaseCount: Option[int] = none(int);
+              universal: Option[bool] = none(bool)): Future[
+    GumroadApiResponseOfferCode]">postOfferCode(client: GumroadClient; productId, name: string; amountOff: int;
+              offerType: Option[string] = none(string);
+              maxPurchaseCount: Option[int] = none(int);
+              universal: Option[bool] = none(bool)): Future[
+    GumroadApiResponseOfferCode]</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">postProduct
+  <li><a class="reference" href="#postProduct%2CGumroadClient%2CGumroadProductNew" title="postProduct(client: GumroadClient; product: GumroadProductNew): Future[
+    GumroadProduct]">postProduct(client: GumroadClient; product: GumroadProductNew): Future[
+    GumroadProduct]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">postProductCover
   <li><a class="reference" href="#postProductCover%2CGumroadClient%2Cstring%2Cstring" title="postProductCover(client: GumroadClient; productId, url: string): Future[
-    GumroadApiResponseProductCovers]">postProductCover(client: GumroadClient; productId, url: string): Future[
-    GumroadApiResponseProductCovers]</a></li>
+    GumroadApiResponseProductsCovers]">postProductCover(client: GumroadClient; productId, url: string): Future[
+    GumroadApiResponseProductsCovers]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">postProductCustomField
   <li><a class="reference" href="#postProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D" title="postProductCustomField(client: GumroadClient; productId, name: string;
                        required: bool; variant: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]">postProductCustomField(client: GumroadClient; productId, name: string;
+    GumroadApiResponseProductsCustomField]">postProductCustomField(client: GumroadClient; productId, name: string;
                        required: bool; variant: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]</a></li>
+    GumroadApiResponseProductsCustomField]</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">putOfferCode
+  <li><a class="reference" href="#putOfferCode%2CGumroadClient%2Cstring%2Cstring%2COption%5Bint%5D" title="putOfferCode(client: GumroadClient; productId, offerCodeId: string;
+             maxPurchaseCount: Option[int]): Future[GumroadApiResponseOfferCode]">putOfferCode(client: GumroadClient; productId, offerCodeId: string;
+             maxPurchaseCount: Option[int]): Future[GumroadApiResponseOfferCode]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">putProductCustomField
   <li><a class="reference" href="#putProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D%2COption%5Bstring%5D" title="putProductCustomField(client: GumroadClient; productId, fieldName: string;
                       required: bool;
                       variant, name: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]">putProductCustomField(client: GumroadClient; productId, fieldName: string;
+    GumroadApiResponseProductsCustomField]">putProductCustomField(client: GumroadClient; productId, fieldName: string;
                       required: bool;
                       variant, name: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]</a></li>
+    GumroadApiResponseProductsCustomField]</a></li>
 
 </ul>
 
@@ -219,7 +311,17 @@
 <div class="section" id="7">
   <h1><a class="toc-backref" href="#7">Types</a></h1>
   <dl class="item">
-    <div id="GumroadApiResponseDeleteProductCustomField">
+    <div id="GumroadApiResponseDeleteOfferCode">
+  <dt><pre><a href="#GumroadApiResponseDeleteOfferCode"><span class="Identifier">GumroadApiResponseDeleteOfferCode</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
+  <span class="Identifier">message</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="GumroadApiResponseDeleteProductCustomField">
   <dt><pre><a href="#GumroadApiResponseDeleteProductCustomField"><span class="Identifier">GumroadApiResponseDeleteProductCustomField</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">message</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span></pre></dt>
@@ -229,8 +331,38 @@
     
   </dd>
 </div>
+<div id="GumroadApiResponseOfferCode">
+  <dt><pre><a href="#GumroadApiResponseOfferCode"><span class="Identifier">GumroadApiResponseOfferCode</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
+  <span class="Identifier">offer_code</span><span class="Operator">*</span><span class="Other">:</span> <a href="#GumroadOfferCode"><span class="Identifier">GumroadOfferCode</span></a></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="GumroadApiResponseOfferCodes">
+  <dt><pre><a href="#GumroadApiResponseOfferCodes"><span class="Identifier">GumroadApiResponseOfferCodes</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
+  <span class="Identifier">offer_codes</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><a href="#GumroadOfferCode"><span class="Identifier">GumroadOfferCode</span></a><span class="Other">]</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
 <div id="GumroadApiResponseProduct">
   <dt><pre><a href="#GumroadApiResponseProduct"><span class="Identifier">GumroadApiResponseProduct</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
+  <span class="Identifier">product</span><span class="Operator">*</span><span class="Other">:</span> <a href="#GumroadProduct"><span class="Identifier">GumroadProduct</span></a></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="GumroadApiResponseProducts">
+  <dt><pre><a href="#GumroadApiResponseProducts"><span class="Identifier">GumroadApiResponseProducts</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">products</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><a href="#GumroadProduct"><span class="Identifier">GumroadProduct</span></a><span class="Other">]</span></pre></dt>
   <dd>
@@ -239,8 +371,8 @@
     
   </dd>
 </div>
-<div id="GumroadApiResponseProductCovers">
-  <dt><pre><a href="#GumroadApiResponseProductCovers"><span class="Identifier">GumroadApiResponseProductCovers</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+<div id="GumroadApiResponseProductsCovers">
+  <dt><pre><a href="#GumroadApiResponseProductsCovers"><span class="Identifier">GumroadApiResponseProductsCovers</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">covers</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><a href="#GumroadProductCover"><span class="Identifier">GumroadProductCover</span></a><span class="Other">]</span>
   <span class="Identifier">main_cover_id</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span></pre></dt>
@@ -250,8 +382,8 @@
     
   </dd>
 </div>
-<div id="GumroadApiResponseProductCustomField">
-  <dt><pre><a href="#GumroadApiResponseProductCustomField"><span class="Identifier">GumroadApiResponseProductCustomField</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+<div id="GumroadApiResponseProductsCustomField">
+  <dt><pre><a href="#GumroadApiResponseProductsCustomField"><span class="Identifier">GumroadApiResponseProductsCustomField</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">custom_field</span><span class="Operator">*</span><span class="Other">:</span> <a href="#GumroadProductCustomField"><span class="Identifier">GumroadProductCustomField</span></a></pre></dt>
   <dd>
@@ -260,8 +392,8 @@
     
   </dd>
 </div>
-<div id="GumroadApiResponseProductCustomFields">
-  <dt><pre><a href="#GumroadApiResponseProductCustomFields"><span class="Identifier">GumroadApiResponseProductCustomFields</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+<div id="GumroadApiResponseProductsCustomFields">
+  <dt><pre><a href="#GumroadApiResponseProductsCustomFields"><span class="Identifier">GumroadApiResponseProductsCustomFields</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">success</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">custom_fields</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><a href="#GumroadProductCustomField"><span class="Identifier">GumroadProductCustomField</span></a><span class="Other">]</span></pre></dt>
   <dd>
@@ -291,6 +423,21 @@
   <span class="Identifier">krw</span><span class="Other">,</span>                      <span class="Comment">## South Korean Won</span>
   <span class="Identifier">pln</span><span class="Other">,</span>                      <span class="Comment">## Polish Zloty</span>
   <span class="Identifier">czk</span>                        <span class="Comment">## Czech Koruna</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="GumroadOfferCode">
+  <dt><pre><a href="#GumroadOfferCode"><span class="Identifier">GumroadOfferCode</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Identifier">id</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span>
+  <span class="Identifier">name</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span>
+  <span class="Identifier">amount_cents</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span>
+  <span class="Identifier">percent_off</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span>
+  <span class="Identifier">max_purchase_count</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span>
+  <span class="Identifier">universal</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">bool</span><span class="Other">]</span>
+  <span class="Identifier">times_used</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span></pre></dt>
   <dd>
     
     
@@ -359,11 +506,65 @@
     
   </dd>
 </div>
+<div id="GumroadProductNew">
+  <dt><pre><a href="#GumroadProductNew"><span class="Identifier">GumroadProductNew</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Keyword">case</span> <span class="Identifier">native_type</span><span class="Operator">*</span><span class="Other">:</span> <a href="#GumroadProductType"><span class="Identifier">GumroadProductType</span></a> <span class="Comment">## Type of the product</span>
+  <span class="Keyword">of</span> <span class="Identifier">productMembership</span><span class="Other">:</span>
+    <span class="Identifier">subscription_duration</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><a href="#GumroadSubscriptionDuration"><span class="Identifier">GumroadSubscriptionDuration</span></a><span class="Other">]</span> <span class="Comment">## Duration of the subscription if the product is a subscription</span>
+  <span class="Keyword">else</span><span class="Other">:</span>
+    <span class="Keyword">nil</span>
+  <span class="Identifier">name</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span>              <span class="Comment">## Name of the product</span>
+  <span class="Identifier">description</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><a href="#HTMLContent"><span class="Identifier">HTMLContent</span></a><span class="Other">]</span> <span class="Comment">## Optional, HTML-formatted description of the product</span>
+  <span class="Identifier">price</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">int64</span>              <span class="Comment">## Price of the product in cents (e.g., 1000 for $10.00)</span>
+  <span class="Identifier">price_currency_type</span><span class="Operator">*</span><span class="Other">:</span> <a href="#GumroadCurrency"><span class="Identifier">GumroadCurrency</span></a> <span class="Comment">## Currency code for the product price (e.g., &quot;USD&quot;)</span>
+  <span class="Identifier">customizable_price</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">bool</span><span class="Other">]</span> <span class="Comment">## Whether the product has a customizable price (Pay-what-you-want)</span>
+  <span class="Identifier">suggested_price_cents</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int64</span><span class="Other">]</span> <span class="Comment">## Suggested price in cents for pay-what-you-want products</span>
+  <span class="Identifier">max_purchase_count</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span> <span class="Comment">## Maximum number of purchases allowed for the product</span>
+  <span class="Identifier">taxonomy_id</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Comment">## Optional taxonomy ID to categorize the product</span>
+  <span class="Identifier">tags</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">seq</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span><span class="Other">]</span> <span class="Comment">## Optional list of tags to associate with the product</span>
+  <span class="Identifier">custom_summary</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Comment">## Optional custom summary text for the product</span>
+  <span class="Identifier">rich_content</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">seq</span><span class="Other">[</span><a href="#ProseMirrorDocument"><span class="Identifier">ProseMirrorDocument</span></a><span class="Other">]</span><span class="Other">]</span> <span class="Comment">## Optional rich content sections for the product description</span>
+                                                  <span class="Comment">## Each section is a ProseMirror document with its own title and description, allowing</span>
+                                                  <span class="Comment">## for more complex formatting than a single HTML string.</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="GumroadProductType">
+  <dt><pre><a href="#GumroadProductType"><span class="Identifier">GumroadProductType</span></a> <span class="Other">=</span> <span class="Keyword">enum</span>
+  <span class="Identifier">productDigital</span> <span class="Other">=</span> <span class="StringLit">&quot;digital&quot;</span><span class="Other">,</span> <span class="Identifier">productCourse</span> <span class="Other">=</span> <span class="StringLit">&quot;course&quot;</span><span class="Other">,</span> <span class="Identifier">productEbook</span> <span class="Other">=</span> <span class="StringLit">&quot;ebook&quot;</span><span class="Other">,</span>
+  <span class="Identifier">productMembership</span> <span class="Other">=</span> <span class="StringLit">&quot;membership&quot;</span><span class="Other">,</span> <span class="Identifier">productBundle</span> <span class="Other">=</span> <span class="StringLit">&quot;bundle&quot;</span><span class="Other">,</span>
+  <span class="Identifier">productCoffee</span> <span class="Other">=</span> <span class="StringLit">&quot;coffee&quot;</span><span class="Other">,</span> <span class="Identifier">productCall</span> <span class="Other">=</span> <span class="StringLit">&quot;call&quot;</span><span class="Other">,</span>
+  <span class="Identifier">productCommission</span> <span class="Other">=</span> <span class="StringLit">&quot;commission&quot;</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
 <div id="GumroadSubscriptionDuration">
   <dt><pre><a href="#GumroadSubscriptionDuration"><span class="Identifier">GumroadSubscriptionDuration</span></a> <span class="Other">=</span> <span class="Keyword">enum</span>
   <span class="Identifier">durationMonthly</span> <span class="Other">=</span> <span class="StringLit">&quot;monthly&quot;</span><span class="Other">,</span> <span class="Identifier">durationQuarterly</span> <span class="Other">=</span> <span class="StringLit">&quot;quarterly&quot;</span><span class="Other">,</span>
   <span class="Identifier">durationBiannually</span> <span class="Other">=</span> <span class="StringLit">&quot;biannually&quot;</span><span class="Other">,</span> <span class="Identifier">durationAnnually</span> <span class="Other">=</span> <span class="StringLit">&quot;annually&quot;</span><span class="Other">,</span>
   <span class="Identifier">durationEveryTwoYears</span> <span class="Other">=</span> <span class="StringLit">&quot;every_two_years&quot;</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="HTMLContent">
+  <dt><pre><a href="#HTMLContent"><span class="Identifier">HTMLContent</span></a> <span class="Other">=</span> <span class="Identifier">string</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="ProseMirrorDocument">
+  <dt><pre><a href="#ProseMirrorDocument"><span class="Identifier">ProseMirrorDocument</span></a> <span class="Other">=</span> <span class="Keyword">object</span></pre></dt>
   <dd>
     
     
@@ -376,10 +577,26 @@
 <div class="section" id="12">
   <h1><a class="toc-backref" href="#12">Procs</a></h1>
   <dl class="item">
-    <div id="deleteProductCover-procs-all">
+    <div id="deleteOfferCode-procs-all">
+  <div id="deleteOfferCode,GumroadClient,string,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#deleteOfferCode%2CGumroadClient%2Cstring%2Cstring"><span class="Identifier">deleteOfferCode</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">offerCodeId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <a href="#GumroadApiResponseDeleteOfferCode"><span class="Identifier">GumroadApiResponseDeleteOfferCode</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
+    <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
+    <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Permanently deletes an offer code from a product.
+    
+  </dd>
+</div>
+
+</div>
+<div id="deleteProductCover-procs-all">
   <div id="deleteProductCover,GumroadClient,string,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#deleteProductCover%2CGumroadClient%2Cstring%2Cstring"><span class="Identifier">deleteProductCover</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">coverId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
-    <a href="#GumroadApiResponseProductCovers"><span class="Identifier">GumroadApiResponseProductCovers</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <a href="#GumroadApiResponseProductsCovers"><span class="Identifier">GumroadApiResponseProductsCovers</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
     <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
     <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
     <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span>
@@ -409,10 +626,58 @@
 </div>
 
 </div>
+<div id="getOfferCode-procs-all">
+  <div id="getOfferCode,GumroadClient,string,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#getOfferCode%2CGumroadClient%2Cstring%2Cstring"><span class="Identifier">getOfferCode</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">offerCodeId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <a href="#GumroadApiResponseOfferCode"><span class="Identifier">GumroadApiResponseOfferCode</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
+    <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
+    <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span>
+                                 <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Retrieves the details of a specific offer code.
+    
+  </dd>
+</div>
+
+</div>
+<div id="getOfferCodes-procs-all">
+  <div id="getOfferCodes,GumroadClient,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#getOfferCodes%2CGumroadClient%2Cstring"><span class="Identifier">getOfferCodes</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <a href="#GumroadApiResponseOfferCodes"><span class="Identifier">GumroadApiResponseOfferCodes</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
+    <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
+    <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span>
+                                 <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Retrieves all offer codes for a product.
+    
+  </dd>
+</div>
+
+</div>
+<div id="getProduct-procs-all">
+  <div id="getProduct,GumroadClient,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#getProduct%2CGumroadClient%2Cstring"><span class="Identifier">getProduct</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span><a href="#GumroadProduct"><span class="Identifier">GumroadProduct</span></a><span class="Other">]</span> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span>
+                                <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
+                                <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span>
+                                <span class="Identifier">JsonParsingError</span><span class="Other">,</span> <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Retrieves the details of a specific product by its ID.
+    
+  </dd>
+</div>
+
+</div>
 <div id="getProductCustomFields-procs-all">
   <div id="getProductCustomFields,GumroadClient,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#getProductCustomFields%2CGumroadClient%2Cstring"><span class="Identifier">getProductCustomFields</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
-    <a href="#GumroadApiResponseProductCustomFields"><span class="Identifier">GumroadApiResponseProductCustomFields</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span>
+    <a href="#GumroadApiResponseProductsCustomFields"><span class="Identifier">GumroadApiResponseProductsCustomFields</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span>
     <span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span>
     <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
     <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span>
@@ -427,7 +692,7 @@
 </div>
 <div id="getProducts-procs-all">
   <div id="getProducts,GumroadClient">
-  <dt><pre><span class="Keyword">proc</span> <a href="#getProducts%2CGumroadClient"><span class="Identifier">getProducts</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span><a href="#GumroadApiResponseProduct"><span class="Identifier">GumroadApiResponseProduct</span></a><span class="Other">]</span> {.
+  <dt><pre><span class="Keyword">proc</span> <a href="#getProducts%2CGumroadClient"><span class="Identifier">getProducts</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span><a href="#GumroadApiResponseProducts"><span class="Identifier">GumroadApiResponseProducts</span></a><span class="Other">]</span> {.
     <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span>
                                 <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span>
                                 <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span>
@@ -443,8 +708,8 @@
 
 </div>
 <div id="isEmpty-procs-all">
-  <div id="isEmpty,GumroadApiResponseProduct">
-  <dt><pre><span class="Keyword">proc</span> <a href="#isEmpty%2CGumroadApiResponseProduct"><span class="Identifier">isEmpty</span></a><span class="Other">(</span><span class="Identifier">res</span><span class="Other">:</span> <a href="#GumroadApiResponseProduct"><span class="Identifier">GumroadApiResponseProduct</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+  <div id="isEmpty,GumroadApiResponseProducts">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isEmpty%2CGumroadApiResponseProducts"><span class="Identifier">isEmpty</span></a><span class="Other">(</span><span class="Identifier">res</span><span class="Other">:</span> <a href="#GumroadApiResponseProducts"><span class="Identifier">GumroadApiResponseProducts</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
     <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
@@ -455,8 +720,8 @@
 
 </div>
 <div id="len-procs-all">
-  <div id="len,GumroadApiResponseProduct">
-  <dt><pre><span class="Keyword">proc</span> <a href="#len%2CGumroadApiResponseProduct"><span class="Identifier">len</span></a><span class="Other">(</span><span class="Identifier">res</span><span class="Other">:</span> <a href="#GumroadApiResponseProduct"><span class="Identifier">GumroadApiResponseProduct</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">int</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+  <div id="len,GumroadApiResponseProducts">
+  <dt><pre><span class="Keyword">proc</span> <a href="#len%2CGumroadApiResponseProducts"><span class="Identifier">len</span></a><span class="Other">(</span><span class="Identifier">res</span><span class="Other">:</span> <a href="#GumroadApiResponseProducts"><span class="Identifier">GumroadApiResponseProducts</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">int</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
     <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
@@ -466,10 +731,44 @@
 </div>
 
 </div>
+<div id="postOfferCode-procs-all">
+  <div id="postOfferCode,GumroadClient,string,string,int,Option[string],Option[int],Option[bool]">
+  <dt><pre><span class="Keyword">proc</span> <a href="#postOfferCode%2CGumroadClient%2Cstring%2Cstring%2Cint%2COption%5Bstring%5D%2COption%5Bint%5D%2COption%5Bbool%5D"><span class="Identifier">postOfferCode</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">name</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span>
+                   <span class="Identifier">amountOff</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">;</span> <span class="Identifier">offerType</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Identifier">none</span><span class="Other">(</span><span class="Identifier">string</span><span class="Other">)</span><span class="Other">;</span>
+                   <span class="Identifier">maxPurchaseCount</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span> <span class="Other">=</span> <span class="Identifier">none</span><span class="Other">(</span><span class="Identifier">int</span><span class="Other">)</span><span class="Other">;</span>
+                   <span class="Identifier">universal</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">bool</span><span class="Other">]</span> <span class="Other">=</span> <span class="Identifier">none</span><span class="Other">(</span><span class="Identifier">bool</span><span class="Other">)</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <a href="#GumroadApiResponseOfferCode"><span class="Identifier">GumroadApiResponseOfferCode</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
+    <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
+    <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span>
+                                 <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Creates a new offer code for a product.
+    
+  </dd>
+</div>
+
+</div>
+<div id="postProduct-procs-all">
+  <div id="postProduct,GumroadClient,GumroadProductNew">
+  <dt><pre><span class="Keyword">proc</span> <a href="#postProduct%2CGumroadClient%2CGumroadProductNew"><span class="Identifier">postProduct</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">product</span><span class="Other">:</span> <a href="#GumroadProductNew"><span class="Identifier">GumroadProductNew</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <a href="#GumroadProduct"><span class="Identifier">GumroadProduct</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span>
+    <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span>
+    <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span> <span class="Identifier">OpenParserJsonError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span>
+    <span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Creates a new product with the specified type.
+    
+  </dd>
+</div>
+
+</div>
 <div id="postProductCover-procs-all">
   <div id="postProductCover,GumroadClient,string,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#postProductCover%2CGumroadClient%2Cstring%2Cstring"><span class="Identifier">postProductCover</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">url</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
-    <a href="#GumroadApiResponseProductCovers"><span class="Identifier">GumroadApiResponseProductCovers</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <a href="#GumroadApiResponseProductsCovers"><span class="Identifier">GumroadApiResponseProductsCovers</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
     <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
     <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
     <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span>
@@ -487,7 +786,7 @@
   <dt><pre><span class="Keyword">proc</span> <a href="#postProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D"><span class="Identifier">postProductCustomField</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">name</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span>
                             <span class="Identifier">required</span><span class="Other">:</span> <span class="Identifier">bool</span><span class="Other">;</span>
                             <span class="Identifier">variant</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Identifier">none</span><span class="Other">(</span><span class="Identifier">string</span><span class="Other">)</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
-    <a href="#GumroadApiResponseProductCustomField"><span class="Identifier">GumroadApiResponseProductCustomField</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span>
+    <a href="#GumroadApiResponseProductsCustomField"><span class="Identifier">GumroadApiResponseProductsCustomField</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span>
     <span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span>
     <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
     <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span>
@@ -500,12 +799,29 @@
 </div>
 
 </div>
+<div id="putOfferCode-procs-all">
+  <div id="putOfferCode,GumroadClient,string,string,Option[int]">
+  <dt><pre><span class="Keyword">proc</span> <a href="#putOfferCode%2CGumroadClient%2Cstring%2Cstring%2COption%5Bint%5D"><span class="Identifier">putOfferCode</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">offerCodeId</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span>
+                  <span class="Identifier">maxPurchaseCount</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">int</span><span class="Other">]</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <a href="#GumroadApiResponseOfferCode"><span class="Identifier">GumroadApiResponseOfferCode</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span>
+    <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span>
+    <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
+    <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">TimeEffect</span><span class="Other">,</span>
+                                 <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Edits an existing offer code for a product.
+    
+  </dd>
+</div>
+
+</div>
 <div id="putProductCustomField-procs-all">
   <div id="putProductCustomField,GumroadClient,string,string,bool,Option[string],Option[string]">
   <dt><pre><span class="Keyword">proc</span> <a href="#putProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D%2COption%5Bstring%5D"><span class="Identifier">putProductCustomField</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="api.html#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">productId</span><span class="Other">,</span> <span class="Identifier">fieldName</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span>
                            <span class="Identifier">required</span><span class="Other">:</span> <span class="Identifier">bool</span><span class="Other">;</span>
                            <span class="Identifier">variant</span><span class="Other">,</span> <span class="Identifier">name</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Identifier">none</span><span class="Other">(</span><span class="Identifier">string</span><span class="Other">)</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
-    <a href="#GumroadApiResponseProductCustomField"><span class="Identifier">GumroadApiResponseProductCustomField</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span>
+    <a href="#GumroadApiResponseProductsCustomField"><span class="Identifier">GumroadApiResponseProductsCustomField</span></a><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span>
     <span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">GumroadClientError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span>
     <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span> <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">,</span>
     <span class="Identifier">OpenParserJsonError</span><span class="Other">]</span><span class="Other">,</span>
@@ -528,7 +844,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 15:14:26 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 16:10:17 UTC</small>
       </div>
     </div>
   </div>

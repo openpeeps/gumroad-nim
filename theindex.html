@@ -28,10 +28,18 @@
     <label for="nav-toggle" id="nav-overlay"></label>
     <div class="container">
       <h1 class="title">Index</h1>
-      Modules: <a href="index.html">gumroad</a>, <a href="gumroad/api.html">gumroad/api</a>, <a href="gumroad/products.html">gumroad/products</a>.<br/><p /><h2>API symbols</h2>
+      Modules: <a href="index.html">gumroad</a>, <a href="gumroad/api.html">gumroad/api</a>, <a href="gumroad/earnings.html">gumroad/earnings</a>, <a href="gumroad/files.html">gumroad/files</a>, <a href="gumroad/products.html">gumroad/products</a>.<br/><p /><h2>API symbols</h2>
 <dl><dt><a name="%60%24%60" href="#%60%24%60"><span>`$`:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: proc `$`(query: QueryTable): string" href="gumroad/api.html#%24%2CQueryTable">api: proc `$`(query: QueryTable): string</a></li>
+          </ul></dd>
+<dt><a name="abortAccepted" href="#abortAccepted"><span>abortAccepted:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: GumroadFileAbortStatus.abortAccepted" href="gumroad/files.html#abortAccepted">files: GumroadFileAbortStatus.abortAccepted</a></li>
+          </ul></dd>
+<dt><a name="abortAlreadyGone" href="#abortAlreadyGone"><span>abortAlreadyGone:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: GumroadFileAbortStatus.abortAlreadyGone" href="gumroad/files.html#abortAlreadyGone">files: GumroadFileAbortStatus.abortAlreadyGone</a></li>
           </ul></dd>
 <dt><a name="addAccessToken" href="#addAccessToken"><span>addAccessToken:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -61,11 +69,17 @@
 <li><a class="reference external"
           data-doc-search-tag="products: GumroadCurrency.czk" href="gumroad/products.html#czk">products: GumroadCurrency.czk</a></li>
           </ul></dd>
+<dt><a name="deleteOfferCode" href="#deleteOfferCode"><span>deleteOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc deleteOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseDeleteOfferCode]" href="gumroad/products.html#deleteOfferCode%2CGumroadClient%2Cstring%2Cstring">products: proc deleteOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseDeleteOfferCode]</a></li>
+          </ul></dd>
 <dt><a name="deleteProductCover" href="#deleteProductCover"><span>deleteProductCover:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc deleteProductCover(client: GumroadClient; productId, coverId: string): Future[
-    GumroadApiResponseProductCovers]" href="gumroad/products.html#deleteProductCover%2CGumroadClient%2Cstring%2Cstring">products: proc deleteProductCover(client: GumroadClient; productId, coverId: string): Future[
-    GumroadApiResponseProductCovers]</a></li>
+    GumroadApiResponseProductsCovers]" href="gumroad/products.html#deleteProductCover%2CGumroadClient%2Cstring%2Cstring">products: proc deleteProductCover(client: GumroadClient; productId, coverId: string): Future[
+    GumroadApiResponseProductsCovers]</a></li>
           </ul></dd>
 <dt><a name="deleteProductCustomField" href="#deleteProductCustomField"><span>deleteProductCustomField:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -113,35 +127,87 @@
                     state = &quot;&quot;): string" href="gumroad/api.html#getAuthorizationUrl%2Cstring%2Cstring%2Cseq%5BGumroadScope%5D%2Cstring">api: proc getAuthorizationUrl(clientId, redirectUri: string; scopes: seq[GumroadScope];
                     state = &quot;&quot;): string</a></li>
           </ul></dd>
+<dt><a name="getEarnings" href="#getEarnings"><span>getEarnings:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="earnings: proc getEarnings(client: GumroadClient; year: int): Future[GumroadApiResponseEarnings]" href="gumroad/earnings.html#getEarnings%2CGumroadClient%2Cint">earnings: proc getEarnings(client: GumroadClient; year: int): Future[GumroadApiResponseEarnings]</a></li>
+          </ul></dd>
+<dt><a name="getOfferCode" href="#getOfferCode"><span>getOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc getOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseOfferCode]" href="gumroad/products.html#getOfferCode%2CGumroadClient%2Cstring%2Cstring">products: proc getOfferCode(client: GumroadClient; productId, offerCodeId: string): Future[
+    GumroadApiResponseOfferCode]</a></li>
+          </ul></dd>
+<dt><a name="getOfferCodes" href="#getOfferCodes"><span>getOfferCodes:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc getOfferCodes(client: GumroadClient; productId: string): Future[
+    GumroadApiResponseOfferCodes]" href="gumroad/products.html#getOfferCodes%2CGumroadClient%2Cstring">products: proc getOfferCodes(client: GumroadClient; productId: string): Future[
+    GumroadApiResponseOfferCodes]</a></li>
+          </ul></dd>
+<dt><a name="getProduct" href="#getProduct"><span>getProduct:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc getProduct(client: GumroadClient; productId: string): Future[GumroadProduct]" href="gumroad/products.html#getProduct%2CGumroadClient%2Cstring">products: proc getProduct(client: GumroadClient; productId: string): Future[GumroadProduct]</a></li>
+          </ul></dd>
 <dt><a name="getProductCustomFields" href="#getProductCustomFields"><span>getProductCustomFields:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc getProductCustomFields(client: GumroadClient; productId: string): Future[
-    GumroadApiResponseProductCustomFields]" href="gumroad/products.html#getProductCustomFields%2CGumroadClient%2Cstring">products: proc getProductCustomFields(client: GumroadClient; productId: string): Future[
-    GumroadApiResponseProductCustomFields]</a></li>
+    GumroadApiResponseProductsCustomFields]" href="gumroad/products.html#getProductCustomFields%2CGumroadClient%2Cstring">products: proc getProductCustomFields(client: GumroadClient; productId: string): Future[
+    GumroadApiResponseProductsCustomFields]</a></li>
           </ul></dd>
 <dt><a name="getProducts" href="#getProducts"><span>getProducts:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="products: proc getProducts(client: GumroadClient): Future[GumroadApiResponseProduct]" href="gumroad/products.html#getProducts%2CGumroadClient">products: proc getProducts(client: GumroadClient): Future[GumroadApiResponseProduct]</a></li>
+          data-doc-search-tag="products: proc getProducts(client: GumroadClient): Future[GumroadApiResponseProducts]" href="gumroad/products.html#getProducts%2CGumroadClient">products: proc getProducts(client: GumroadClient): Future[GumroadApiResponseProducts]</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseDeleteOfferCode" href="#GumroadApiResponseDeleteOfferCode"><span>GumroadApiResponseDeleteOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object GumroadApiResponseDeleteOfferCode" href="gumroad/products.html#GumroadApiResponseDeleteOfferCode">products: object GumroadApiResponseDeleteOfferCode</a></li>
           </ul></dd>
 <dt><a name="GumroadApiResponseDeleteProductCustomField" href="#GumroadApiResponseDeleteProductCustomField"><span>GumroadApiResponseDeleteProductCustomField:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: object GumroadApiResponseDeleteProductCustomField" href="gumroad/products.html#GumroadApiResponseDeleteProductCustomField">products: object GumroadApiResponseDeleteProductCustomField</a></li>
           </ul></dd>
+<dt><a name="GumroadApiResponseEarnings" href="#GumroadApiResponseEarnings"><span>GumroadApiResponseEarnings:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="earnings: object GumroadApiResponseEarnings" href="gumroad/earnings.html#GumroadApiResponseEarnings">earnings: object GumroadApiResponseEarnings</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseFileAbort" href="#GumroadApiResponseFileAbort"><span>GumroadApiResponseFileAbort:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: object GumroadApiResponseFileAbort" href="gumroad/files.html#GumroadApiResponseFileAbort">files: object GumroadApiResponseFileAbort</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseFileComplete" href="#GumroadApiResponseFileComplete"><span>GumroadApiResponseFileComplete:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: object GumroadApiResponseFileComplete" href="gumroad/files.html#GumroadApiResponseFileComplete">files: object GumroadApiResponseFileComplete</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseFilePresign" href="#GumroadApiResponseFilePresign"><span>GumroadApiResponseFilePresign:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: object GumroadApiResponseFilePresign" href="gumroad/files.html#GumroadApiResponseFilePresign">files: object GumroadApiResponseFilePresign</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseOfferCode" href="#GumroadApiResponseOfferCode"><span>GumroadApiResponseOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object GumroadApiResponseOfferCode" href="gumroad/products.html#GumroadApiResponseOfferCode">products: object GumroadApiResponseOfferCode</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseOfferCodes" href="#GumroadApiResponseOfferCodes"><span>GumroadApiResponseOfferCodes:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object GumroadApiResponseOfferCodes" href="gumroad/products.html#GumroadApiResponseOfferCodes">products: object GumroadApiResponseOfferCodes</a></li>
+          </ul></dd>
 <dt><a name="GumroadApiResponseProduct" href="#GumroadApiResponseProduct"><span>GumroadApiResponseProduct:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: object GumroadApiResponseProduct" href="gumroad/products.html#GumroadApiResponseProduct">products: object GumroadApiResponseProduct</a></li>
           </ul></dd>
-<dt><a name="GumroadApiResponseProductCovers" href="#GumroadApiResponseProductCovers"><span>GumroadApiResponseProductCovers:</span></a></dt><dd><ul class="simple">
+<dt><a name="GumroadApiResponseProducts" href="#GumroadApiResponseProducts"><span>GumroadApiResponseProducts:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="products: object GumroadApiResponseProductCovers" href="gumroad/products.html#GumroadApiResponseProductCovers">products: object GumroadApiResponseProductCovers</a></li>
+          data-doc-search-tag="products: object GumroadApiResponseProducts" href="gumroad/products.html#GumroadApiResponseProducts">products: object GumroadApiResponseProducts</a></li>
           </ul></dd>
-<dt><a name="GumroadApiResponseProductCustomField" href="#GumroadApiResponseProductCustomField"><span>GumroadApiResponseProductCustomField:</span></a></dt><dd><ul class="simple">
+<dt><a name="GumroadApiResponseProductsCovers" href="#GumroadApiResponseProductsCovers"><span>GumroadApiResponseProductsCovers:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="products: object GumroadApiResponseProductCustomField" href="gumroad/products.html#GumroadApiResponseProductCustomField">products: object GumroadApiResponseProductCustomField</a></li>
+          data-doc-search-tag="products: object GumroadApiResponseProductsCovers" href="gumroad/products.html#GumroadApiResponseProductsCovers">products: object GumroadApiResponseProductsCovers</a></li>
           </ul></dd>
-<dt><a name="GumroadApiResponseProductCustomFields" href="#GumroadApiResponseProductCustomFields"><span>GumroadApiResponseProductCustomFields:</span></a></dt><dd><ul class="simple">
+<dt><a name="GumroadApiResponseProductsCustomField" href="#GumroadApiResponseProductsCustomField"><span>GumroadApiResponseProductsCustomField:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="products: object GumroadApiResponseProductCustomFields" href="gumroad/products.html#GumroadApiResponseProductCustomFields">products: object GumroadApiResponseProductCustomFields</a></li>
+          data-doc-search-tag="products: object GumroadApiResponseProductsCustomField" href="gumroad/products.html#GumroadApiResponseProductsCustomField">products: object GumroadApiResponseProductsCustomField</a></li>
+          </ul></dd>
+<dt><a name="GumroadApiResponseProductsCustomFields" href="#GumroadApiResponseProductsCustomFields"><span>GumroadApiResponseProductsCustomFields:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object GumroadApiResponseProductsCustomFields" href="gumroad/products.html#GumroadApiResponseProductsCustomFields">products: object GumroadApiResponseProductsCustomFields</a></li>
           </ul></dd>
 <dt><a name="GumroadClient" href="#GumroadClient"><span>GumroadClient:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -154,6 +220,26 @@
 <dt><a name="GumroadCurrency" href="#GumroadCurrency"><span>GumroadCurrency:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: enum GumroadCurrency" href="gumroad/products.html#GumroadCurrency">products: enum GumroadCurrency</a></li>
+          </ul></dd>
+<dt><a name="GumroadFileAbortStatus" href="#GumroadFileAbortStatus"><span>GumroadFileAbortStatus:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: enum GumroadFileAbortStatus" href="gumroad/files.html#GumroadFileAbortStatus">files: enum GumroadFileAbortStatus</a></li>
+          </ul></dd>
+<dt><a name="GumroadFileCompletePart" href="#GumroadFileCompletePart"><span>GumroadFileCompletePart:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: object GumroadFileCompletePart" href="gumroad/files.html#GumroadFileCompletePart">files: object GumroadFileCompletePart</a></li>
+          </ul></dd>
+<dt><a name="GumroadFilePresignPart" href="#GumroadFilePresignPart"><span>GumroadFilePresignPart:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: object GumroadFilePresignPart" href="gumroad/files.html#GumroadFilePresignPart">files: object GumroadFilePresignPart</a></li>
+          </ul></dd>
+<dt><a name="GumroadMaxFileSizeBytes" href="#GumroadMaxFileSizeBytes"><span>GumroadMaxFileSizeBytes:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: const GumroadMaxFileSizeBytes" href="gumroad/files.html#GumroadMaxFileSizeBytes">files: const GumroadMaxFileSizeBytes</a></li>
+          </ul></dd>
+<dt><a name="GumroadOfferCode" href="#GumroadOfferCode"><span>GumroadOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object GumroadOfferCode" href="gumroad/products.html#GumroadOfferCode">products: object GumroadOfferCode</a></li>
           </ul></dd>
 <dt><a name="GumroadProduct" href="#GumroadProduct"><span>GumroadProduct:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -171,6 +257,14 @@
 <li><a class="reference external"
           data-doc-search-tag="products: object GumroadProductCustomField" href="gumroad/products.html#GumroadProductCustomField">products: object GumroadProductCustomField</a></li>
           </ul></dd>
+<dt><a name="GumroadProductNew" href="#GumroadProductNew"><span>GumroadProductNew:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object GumroadProductNew" href="gumroad/products.html#GumroadProductNew">products: object GumroadProductNew</a></li>
+          </ul></dd>
+<dt><a name="GumroadProductType" href="#GumroadProductType"><span>GumroadProductType:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: enum GumroadProductType" href="gumroad/products.html#GumroadProductType">products: enum GumroadProductType</a></li>
+          </ul></dd>
 <dt><a name="GumroadScope" href="#GumroadScope"><span>GumroadScope:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: enum GumroadScope" href="gumroad/api.html#GumroadScope">api: enum GumroadScope</a></li>
@@ -182,6 +276,10 @@
 <dt><a name="hkd" href="#hkd"><span>hkd:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: GumroadCurrency.hkd" href="gumroad/products.html#hkd">products: GumroadCurrency.hkd</a></li>
+          </ul></dd>
+<dt><a name="HTMLContent" href="#HTMLContent"><span>HTMLContent:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: type HTMLContent" href="gumroad/products.html#HTMLContent">products: type HTMLContent</a></li>
           </ul></dd>
 <dt><a name="httpDelete" href="#httpDelete"><span>httpDelete:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -223,7 +321,11 @@
           </ul></dd>
 <dt><a name="isEmpty" href="#isEmpty"><span>isEmpty:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="products: proc isEmpty(res: GumroadApiResponseProduct): bool" href="gumroad/products.html#isEmpty%2CGumroadApiResponseProduct">products: proc isEmpty(res: GumroadApiResponseProduct): bool</a></li>
+          data-doc-search-tag="products: proc isEmpty(res: GumroadApiResponseProducts): bool" href="gumroad/products.html#isEmpty%2CGumroadApiResponseProducts">products: proc isEmpty(res: GumroadApiResponseProducts): bool</a></li>
+          </ul></dd>
+<dt><a name="isGone" href="#isGone"><span>isGone:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: proc isGone(res: GumroadApiResponseFileAbort): bool" href="gumroad/files.html#isGone%2CGumroadApiResponseFileAbort">files: proc isGone(res: GumroadApiResponseFileAbort): bool</a></li>
           </ul></dd>
 <dt><a name="jpy" href="#jpy"><span>jpy:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -235,7 +337,7 @@
           </ul></dd>
 <dt><a name="len" href="#len"><span>len:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="products: proc len(res: GumroadApiResponseProduct): int" href="gumroad/products.html#len%2CGumroadApiResponseProduct">products: proc len(res: GumroadApiResponseProduct): int</a></li>
+          data-doc-search-tag="products: proc len(res: GumroadApiResponseProducts): int" href="gumroad/products.html#len%2CGumroadApiResponseProducts">products: proc len(res: GumroadApiResponseProducts): int</a></li>
           </ul></dd>
 <dt><a name="nzd" href="#nzd"><span>nzd:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -249,29 +351,109 @@
 <li><a class="reference external"
           data-doc-search-tag="products: GumroadCurrency.pln" href="gumroad/products.html#pln">products: GumroadCurrency.pln</a></li>
           </ul></dd>
+<dt><a name="postAbortFileUpload" href="#postAbortFileUpload"><span>postAbortFileUpload:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: proc postAbortFileUpload(client: GumroadClient; uploadId, key: string): Future[
+    GumroadApiResponseFileAbort]" href="gumroad/files.html#postAbortFileUpload%2CGumroadClient%2Cstring%2Cstring">files: proc postAbortFileUpload(client: GumroadClient; uploadId, key: string): Future[
+    GumroadApiResponseFileAbort]</a></li>
+          </ul></dd>
+<dt><a name="postCompleteFileUpload" href="#postCompleteFileUpload"><span>postCompleteFileUpload:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: proc postCompleteFileUpload(client: GumroadClient; uploadId, key: string;
+                       parts: seq[GumroadFileCompletePart]): Future[
+    GumroadApiResponseFileComplete]" href="gumroad/files.html#postCompleteFileUpload%2CGumroadClient%2Cstring%2Cstring%2Cseq%5BGumroadFileCompletePart%5D">files: proc postCompleteFileUpload(client: GumroadClient; uploadId, key: string;
+                       parts: seq[GumroadFileCompletePart]): Future[
+    GumroadApiResponseFileComplete]</a></li>
+          </ul></dd>
+<dt><a name="postOfferCode" href="#postOfferCode"><span>postOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc postOfferCode(client: GumroadClient; productId, name: string; amountOff: int;
+              offerType: Option[string] = none(string);
+              maxPurchaseCount: Option[int] = none(int);
+              universal: Option[bool] = none(bool)): Future[
+    GumroadApiResponseOfferCode]" href="gumroad/products.html#postOfferCode%2CGumroadClient%2Cstring%2Cstring%2Cint%2COption%5Bstring%5D%2COption%5Bint%5D%2COption%5Bbool%5D">products: proc postOfferCode(client: GumroadClient; productId, name: string; amountOff: int;
+              offerType: Option[string] = none(string);
+              maxPurchaseCount: Option[int] = none(int);
+              universal: Option[bool] = none(bool)): Future[
+    GumroadApiResponseOfferCode]</a></li>
+          </ul></dd>
+<dt><a name="postPresignFile" href="#postPresignFile"><span>postPresignFile:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: proc postPresignFile(client: GumroadClient; filename: string; fileSize: int64): Future[
+    GumroadApiResponseFilePresign]" href="gumroad/files.html#postPresignFile%2CGumroadClient%2Cstring%2Cint64">files: proc postPresignFile(client: GumroadClient; filename: string; fileSize: int64): Future[
+    GumroadApiResponseFilePresign]</a></li>
+          </ul></dd>
+<dt><a name="postProduct" href="#postProduct"><span>postProduct:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc postProduct(client: GumroadClient; product: GumroadProductNew): Future[
+    GumroadProduct]" href="gumroad/products.html#postProduct%2CGumroadClient%2CGumroadProductNew">products: proc postProduct(client: GumroadClient; product: GumroadProductNew): Future[
+    GumroadProduct]</a></li>
+          </ul></dd>
 <dt><a name="postProductCover" href="#postProductCover"><span>postProductCover:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc postProductCover(client: GumroadClient; productId, url: string): Future[
-    GumroadApiResponseProductCovers]" href="gumroad/products.html#postProductCover%2CGumroadClient%2Cstring%2Cstring">products: proc postProductCover(client: GumroadClient; productId, url: string): Future[
-    GumroadApiResponseProductCovers]</a></li>
+    GumroadApiResponseProductsCovers]" href="gumroad/products.html#postProductCover%2CGumroadClient%2Cstring%2Cstring">products: proc postProductCover(client: GumroadClient; productId, url: string): Future[
+    GumroadApiResponseProductsCovers]</a></li>
           </ul></dd>
 <dt><a name="postProductCustomField" href="#postProductCustomField"><span>postProductCustomField:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc postProductCustomField(client: GumroadClient; productId, name: string;
                        required: bool; variant: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]" href="gumroad/products.html#postProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D">products: proc postProductCustomField(client: GumroadClient; productId, name: string;
+    GumroadApiResponseProductsCustomField]" href="gumroad/products.html#postProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D">products: proc postProductCustomField(client: GumroadClient; productId, name: string;
                        required: bool; variant: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]</a></li>
+    GumroadApiResponseProductsCustomField]</a></li>
+          </ul></dd>
+<dt><a name="productBundle" href="#productBundle"><span>productBundle:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productBundle" href="gumroad/products.html#productBundle">products: GumroadProductType.productBundle</a></li>
+          </ul></dd>
+<dt><a name="productCall" href="#productCall"><span>productCall:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productCall" href="gumroad/products.html#productCall">products: GumroadProductType.productCall</a></li>
+          </ul></dd>
+<dt><a name="productCoffee" href="#productCoffee"><span>productCoffee:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productCoffee" href="gumroad/products.html#productCoffee">products: GumroadProductType.productCoffee</a></li>
+          </ul></dd>
+<dt><a name="productCommission" href="#productCommission"><span>productCommission:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productCommission" href="gumroad/products.html#productCommission">products: GumroadProductType.productCommission</a></li>
+          </ul></dd>
+<dt><a name="productCourse" href="#productCourse"><span>productCourse:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productCourse" href="gumroad/products.html#productCourse">products: GumroadProductType.productCourse</a></li>
+          </ul></dd>
+<dt><a name="productDigital" href="#productDigital"><span>productDigital:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productDigital" href="gumroad/products.html#productDigital">products: GumroadProductType.productDigital</a></li>
+          </ul></dd>
+<dt><a name="productEbook" href="#productEbook"><span>productEbook:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productEbook" href="gumroad/products.html#productEbook">products: GumroadProductType.productEbook</a></li>
+          </ul></dd>
+<dt><a name="productMembership" href="#productMembership"><span>productMembership:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadProductType.productMembership" href="gumroad/products.html#productMembership">products: GumroadProductType.productMembership</a></li>
+          </ul></dd>
+<dt><a name="ProseMirrorDocument" href="#ProseMirrorDocument"><span>ProseMirrorDocument:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: object ProseMirrorDocument" href="gumroad/products.html#ProseMirrorDocument">products: object ProseMirrorDocument</a></li>
+          </ul></dd>
+<dt><a name="putOfferCode" href="#putOfferCode"><span>putOfferCode:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: proc putOfferCode(client: GumroadClient; productId, offerCodeId: string;
+             maxPurchaseCount: Option[int]): Future[GumroadApiResponseOfferCode]" href="gumroad/products.html#putOfferCode%2CGumroadClient%2Cstring%2Cstring%2COption%5Bint%5D">products: proc putOfferCode(client: GumroadClient; productId, offerCodeId: string;
+             maxPurchaseCount: Option[int]): Future[GumroadApiResponseOfferCode]</a></li>
           </ul></dd>
 <dt><a name="putProductCustomField" href="#putProductCustomField"><span>putProductCustomField:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc putProductCustomField(client: GumroadClient; productId, fieldName: string;
                       required: bool;
                       variant, name: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]" href="gumroad/products.html#putProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D%2COption%5Bstring%5D">products: proc putProductCustomField(client: GumroadClient; productId, fieldName: string;
+    GumroadApiResponseProductsCustomField]" href="gumroad/products.html#putProductCustomField%2CGumroadClient%2Cstring%2Cstring%2Cbool%2COption%5Bstring%5D%2COption%5Bstring%5D">products: proc putProductCustomField(client: GumroadClient; productId, fieldName: string;
                       required: bool;
                       variant, name: Option[string] = none(string)): Future[
-    GumroadApiResponseProductCustomField]</a></li>
+    GumroadApiResponseProductsCustomField]</a></li>
           </ul></dd>
 <dt><a name="QueryTable" href="#QueryTable"><span>QueryTable:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -325,6 +507,10 @@
 <li><a class="reference external"
           data-doc-search-tag="products: GumroadCurrency.sgd" href="gumroad/products.html#sgd">products: GumroadCurrency.sgd</a></li>
           </ul></dd>
+<dt><a name="shouldRetry" href="#shouldRetry"><span>shouldRetry:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="files: proc shouldRetry(res: GumroadApiResponseFileAbort): bool" href="gumroad/files.html#shouldRetry%2CGumroadApiResponseFileAbort">files: proc shouldRetry(res: GumroadApiResponseFileAbort): bool</a></li>
+          </ul></dd>
 <dt><a name="twd" href="#twd"><span>twd:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: GumroadCurrency.twd" href="gumroad/products.html#twd">products: GumroadCurrency.twd</a></li>
@@ -341,7 +527,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 15:14:26 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 16:10:17 UTC</small>
       </div>
     </div>
   </div>

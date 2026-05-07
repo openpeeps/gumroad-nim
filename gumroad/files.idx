@@ -1,0 +1,15 @@
+nimTitle	files	gumroad/files.html	module gumroad/files		0
+nim	GumroadMaxFileSizeBytes	gumroad/files.html#GumroadMaxFileSizeBytes	const GumroadMaxFileSizeBytes		10
+nim	GumroadFilePresignPart	gumroad/files.html#GumroadFilePresignPart	object GumroadFilePresignPart		13
+nim	GumroadFileCompletePart	gumroad/files.html#GumroadFileCompletePart	object GumroadFileCompletePart		17
+nim	abortAccepted	gumroad/files.html#abortAccepted	GumroadFileAbortStatus.abortAccepted		21
+nim	abortAlreadyGone	gumroad/files.html#abortAlreadyGone	GumroadFileAbortStatus.abortAlreadyGone		21
+nim	GumroadFileAbortStatus	gumroad/files.html#GumroadFileAbortStatus	enum GumroadFileAbortStatus		21
+nim	GumroadApiResponseFilePresign	gumroad/files.html#GumroadApiResponseFilePresign	object GumroadApiResponseFilePresign		38
+nim	GumroadApiResponseFileComplete	gumroad/files.html#GumroadApiResponseFileComplete	object GumroadApiResponseFileComplete		45
+nim	GumroadApiResponseFileAbort	gumroad/files.html#GumroadApiResponseFileAbort	object GumroadApiResponseFileAbort		49
+nim	shouldRetry	gumroad/files.html#shouldRetry,GumroadApiResponseFileAbort	proc shouldRetry(res: GumroadApiResponseFileAbort): bool		53
+nim	isGone	gumroad/files.html#isGone,GumroadApiResponseFileAbort	proc isGone(res: GumroadApiResponseFileAbort): bool		57
+nim	postPresignFile	gumroad/files.html#postPresignFile,GumroadClient,string,int64	proc postPresignFile(client: GumroadClient; filename: string; fileSize: int64): Future[\n    GumroadApiResponseFilePresign]		62
+nim	postCompleteFileUpload	gumroad/files.html#postCompleteFileUpload,GumroadClient,string,string,seq[GumroadFileCompletePart]	proc postCompleteFileUpload(client: GumroadClient; uploadId, key: string;\n                       parts: seq[GumroadFileCompletePart]): Future[\n    GumroadApiResponseFileComplete]		91
+nim	postAbortFileUpload	gumroad/files.html#postAbortFileUpload,GumroadClient,string,string	proc postAbortFileUpload(client: GumroadClient; uploadId, key: string): Future[\n    GumroadApiResponseFileAbort]		117
