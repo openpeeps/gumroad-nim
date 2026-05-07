@@ -22,25 +22,25 @@ type
     position: uint ## Order of this item within the bundle
 
   GumroadCurrency* = enum
-    usd,   ## US Dollar
-    gbp,   ## British Pound
-    eur,   ## Euro
-    jpy,   ## Japanese Yen
-    inr,   ## Indian Rupee
-    aud,   ## Australian Dollar
-    cad,   ## Canadian Dollar
-    hkd,   ## Hong Kong Dollar
-    sgd,   ## Singapore Dollar
-    twd,   ## Taiwan Dollar
-    nzd,   ## New Zealand Dollar
-    brl,   ## Brazilian Real
-    zar,   ## South African Rand
-    chf,   ## Swiss Franc
-    ils,   ## Israeli Shekel
-    php,   ## Philippine Peso
-    krw,   ## South Korean Won
-    pln,   ## Polish Zloty
-    czk    ## Czech Koruna
+    usd = "usd"    ## US Dollar
+    gbp = "gbp"    ## British Pound
+    eur = "eur"    ## Euro
+    jpy = "jpy"    ## Japanese Yen
+    inr = "inr"    ## Indian Rupee
+    aud = "aud"    ## Australian Dollar
+    cad = "cad"    ## Canadian Dollar
+    hkd = "hkd"    ## Hong Kong Dollar
+    sgd = "sgd"    ## Singapore Dollar
+    twd = "twd"    ## Taiwan Dollar
+    nzd = "nzd"    ## New Zealand Dollar
+    brl = "brl"    ## Brazilian Real
+    zar = "zar"    ## South African Rand
+    chf = "chf"    ## Swiss Franc
+    ils = "ils"    ## Israeli Shekel
+    php = "php"    ## Philippine Peso
+    krw = "krw"    ## South Korean Won
+    pln = "pln"    ## Polish Zloty
+    czk = "czk"    ## Czech Koruna
 
   GumroadProductCover* = object
     id*: string
