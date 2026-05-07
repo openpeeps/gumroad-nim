@@ -17,9 +17,7 @@ type
     affiliate_credit_cents*: int
     net_cents*: int
 
-proc getEarnings*(
-    client: GumroadClient, year: int
-  ): Future[GumroadApiResponseEarnings] {.async.} =
+proc getEarnings*(client: GumroadClient, year: int): Future[GumroadApiResponseEarnings] {.async.} =
   ## Retrieves an annual earnings breakdown for the authenticated user.
   ## Requires the 'view_tax_data' scope.
   if year < 2000 or year > 2100:

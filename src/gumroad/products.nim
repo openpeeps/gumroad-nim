@@ -95,8 +95,8 @@ type
       ## Unique identifier for the product
     price: int
       ## Price of the product in cents (e.g., 1000 for $10.00)
-      # purchasing_power_parity_prices: nil
-      # Prices for different regions based on purchasing power parity (PPP)
+    purchasing_power_parity_prices: Option[OrderedTable[GumroadCurrency, int]]
+      # Country-code-keyed prices adjusted for purchasing power parity
     currency*: GumroadCurrency
       ## Currency code for the product price (e.g., "USD")
     short_url: string
@@ -114,26 +114,103 @@ type
       ## file_info*: 
     bundle_products*: seq[GumroadProductBundleProduct]
       ## List of products included in a bundle (if the product is a bundle)
-
+  
   GumroadApiResponseProduct* = object
+    success*: bool
+    product*: GumroadProduct
+
+  GumroadApiResponseProducts* = object
     success*: bool
     products*: seq[GumroadProduct]
 
-proc isEmpty*(res: GumroadApiResponseProduct): bool =
+proc isEmpty*(res: GumroadApiResponseProducts): bool =
   ## Checks if the API response contains an empty product.
   res.products.len == 0
 
-proc len*(res: GumroadApiResponseProduct): int =
+proc len*(res: GumroadApiResponseProducts): int =
   ## Returns the number of products in the API response.
   res.products.len
 
-proc getProducts*(client: GumroadClient): Future[GumroadApiResponseProduct] {.async.} =
+proc getProducts*(client: GumroadClient): Future[GumroadApiResponseProducts] {.async.} =
   ## Retrieves a list of products for the authenticated user.
   let res: AsyncResponse = await client.httpGet("products")
   let body = await res.body
   case res.code:
   of Http200:
-    result = fromJson(body, GumroadApiResponseProduct)
+    result = fromJson(body, GumroadApiResponseProducts)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc getProduct*(client: GumroadClient, productId: string): Future[GumroadProduct] {.async.} =
+  ## Retrieves the details of a specific product by its ID.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  let res: AsyncResponse = await client.httpGet(fmt"products/{productId}")
+  let body = await res.body
+  case res.code:
+  of Http200:
+    let apiRes = fromJson(body, GumroadApiResponseProduct).product
+  else:
+    raise newException(GumroadClientError, body)
+
+type
+  GumroadProductType* = enum
+    productDigital = "digital"
+    productCourse = "course"
+    productEbook = "ebook"
+    productMembership = "membership"
+    productBundle = "bundle"
+    productCoffee = "coffee"
+    productCall = "call"
+    productCommission = "commission"
+
+  HTMLContent* = string
+  ProseMirrorDocument* = object
+    id: string
+    title: string
+    description: string
+
+  GumroadProductNew* = object
+    case native_type*: GumroadProductType ## Type of the product
+    of productMembership:
+      subscription_duration: Option[GumroadSubscriptionDuration]
+        ## Duration of the subscription if the product is a subscription
+    else: discard
+    name*: string
+      ## Name of the product
+    description*: Option[HTMLContent]
+      ## Optional, HTML-formatted description of the product
+    price*: int64
+      ## Price of the product in cents (e.g., 1000 for $10.00)
+    price_currency_type*: GumroadCurrency
+      ## Currency code for the product price (e.g., "USD")
+    customizable_price*: Option[bool]
+      ## Whether the product has a customizable price (Pay-what-you-want)
+    suggested_price_cents*: Option[int64]
+      ## Suggested price in cents for pay-what-you-want products
+    max_purchase_count*: Option[int]
+      ## Maximum number of purchases allowed for the product
+    taxonomy_id: Option[string]
+      ## Optional taxonomy ID to categorize the product
+    tags: Option[seq[string]]
+      ## Optional list of tags to associate with the product
+    custom_summary*: Option[string]
+      ## Optional custom summary text for the product
+    rich_content*: Option[seq[ProseMirrorDocument]]
+      ## Optional rich content sections for the product description
+      ## Each section is a ProseMirror document with its own title and description, allowing
+      ## for more complex formatting than a single HTML string.
+    
+    # files: ??? not sure how to represent these yet
+
+proc postProduct*(client: GumroadClient, product: GumroadProductNew): Future[GumroadProduct] {.async.} =
+  ## Creates a new product with the specified type.
+  let payload = toJson(product)
+  let res: AsyncResponse = await client.httpPost("products", payload)
+  let body = await res.body
+  case res.code:
+  of Http200:
+    let apiRes = fromJson(body, GumroadApiResponseProduct).product
   else:
     raise newException(GumroadClientError, body)
 
@@ -144,13 +221,13 @@ type
   GumroadProductCoverRequest = object
     url*: string
 
-  GumroadApiResponseProductCovers* = object
+  GumroadApiResponseProductsCovers* = object
     success*: bool
     covers*: seq[GumroadProductCover]
     main_cover_id*: Option[string]
 
 proc postProductCover*(client: GumroadClient,
-              productId, url: string): Future[GumroadApiResponseProductCovers] {.async.} =
+              productId, url: string): Future[GumroadApiResponseProductsCovers] {.async.} =
   ## Adds a cover to a product from a publicly accessible URL.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
@@ -162,12 +239,12 @@ proc postProductCover*(client: GumroadClient,
   let body = await res.body
   case res.code:
   of Http200:
-    result = fromJson(body, GumroadApiResponseProductCovers)
+    result = fromJson(body, GumroadApiResponseProductsCovers)
   else:
     raise newException(GumroadClientError, body)
 
 proc deleteProductCover*(client: GumroadClient,
-      productId, coverId: string): Future[GumroadApiResponseProductCovers] {.async.} =
+      productId, coverId: string): Future[GumroadApiResponseProductsCovers] {.async.} =
   ## Deletes a cover from a product.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
@@ -178,7 +255,7 @@ proc deleteProductCover*(client: GumroadClient,
   let body = await res.body
   case res.code:
   of Http200:
-    result = fromJson(body, GumroadApiResponseProductCovers)
+    result = fromJson(body, GumroadApiResponseProductsCovers)
   else:
     raise newException(GumroadClientError, body)
 
@@ -202,11 +279,11 @@ type
     variant*: Option[string]
     name*: Option[string]
 
-  GumroadApiResponseProductCustomFields* = object
+  GumroadApiResponseProductsCustomFields* = object
     success*: bool
     custom_fields*: seq[GumroadProductCustomField]
 
-  GumroadApiResponseProductCustomField* = object
+  GumroadApiResponseProductsCustomField* = object
     success*: bool
     custom_field*: GumroadProductCustomField
 
@@ -217,7 +294,7 @@ type
 
 proc getProductCustomFields*(
     client: GumroadClient, productId: string
-  ): Future[GumroadApiResponseProductCustomFields] {.async.} =
+  ): Future[GumroadApiResponseProductsCustomFields] {.async.} =
   ## Retrieves all custom fields for a product.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
@@ -225,7 +302,7 @@ proc getProductCustomFields*(
   let body = await res.body
   case res.code:
   of Http200:
-    result = fromJson(body, GumroadApiResponseProductCustomFields)
+    result = fromJson(body, GumroadApiResponseProductsCustomFields)
   else:
     raise newException(GumroadClientError, body)
 
@@ -234,7 +311,7 @@ proc postProductCustomField*(
     productId, name: string,
     required: bool,
     variant: Option[string] = none(string)
-  ): Future[GumroadApiResponseProductCustomField] {.async.} =
+  ): Future[GumroadApiResponseProductsCustomField] {.async.} =
   ## Creates a custom field for a product.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
@@ -250,13 +327,13 @@ proc postProductCustomField*(
   let body = await res.body
   case res.code:
   of Http200:
-    result = fromJson(body, GumroadApiResponseProductCustomField)
+    result = fromJson(body, GumroadApiResponseProductsCustomField)
   else:
     raise newException(GumroadClientError, body)
 
 proc putProductCustomField*(client: GumroadClient, productId, fieldName: string,
         required: bool, variant, name: Option[string] = none(string)
-  ): Future[GumroadApiResponseProductCustomField] {.async.} =
+  ): Future[GumroadApiResponseProductsCustomField] {.async.} =
   ## Updates an existing custom field.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
@@ -274,7 +351,7 @@ proc putProductCustomField*(client: GumroadClient, productId, fieldName: string,
   let body = await res.body
   case res.code:
   of Http200:
-    result = fromJson(body, GumroadApiResponseProductCustomField)
+    result = fromJson(body, GumroadApiResponseProductsCustomField)
   else:
     raise newException(GumroadClientError, body)
 
@@ -291,5 +368,137 @@ proc deleteProductCustomField*(client: GumroadClient,
   case res.code:
   of Http200:
     result = fromJson(body, GumroadApiResponseDeleteProductCustomField)
+  else:
+    raise newException(GumroadClientError, body)
+
+
+#
+# Product Offer Codes API
+#
+type
+  GumroadOfferCode* = object
+    id*: string
+    name*: string
+    amount_cents*: Option[int]
+    percent_off*: Option[int]
+    max_purchase_count*: Option[int]
+    universal*: Option[bool]
+    times_used*: Option[int]
+
+  GumroadApiResponseOfferCodes* = object
+    success*: bool
+    offer_codes*: seq[GumroadOfferCode]
+
+  GumroadApiResponseOfferCode* = object
+    success*: bool
+    offer_code*: GumroadOfferCode
+
+  GumroadApiResponseDeleteOfferCode* = object
+    success*: bool
+    message*: string
+
+  GumroadOfferCodeCreateRequest = object
+    name*: string
+    amount_off*: int
+    offer_type*: Option[string]
+    max_purchase_count*: Option[int]
+    universal*: Option[bool]
+
+  GumroadOfferCodeUpdateRequest = object
+    max_purchase_count*: Option[int]
+
+proc getOfferCodes*(
+    client: GumroadClient, productId: string
+  ): Future[GumroadApiResponseOfferCodes] {.async.} =
+  ## Retrieves all offer codes for a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  let res: AsyncResponse = await client.httpGet(fmt"products/{productId}/offer_codes")
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseOfferCodes)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc getOfferCode*(
+    client: GumroadClient, productId, offerCodeId: string
+  ): Future[GumroadApiResponseOfferCode] {.async.} =
+  ## Retrieves the details of a specific offer code.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if offerCodeId.len == 0:
+    raise newException(GumroadClientError, "offer_code id cannot be empty")
+  let res: AsyncResponse = await client.httpGet(fmt"products/{productId}/offer_codes/{offerCodeId}")
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseOfferCode)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc postOfferCode*(
+    client: GumroadClient,
+    productId, name: string,
+    amountOff: int,
+    offerType: Option[string] = none(string),
+    maxPurchaseCount: Option[int] = none(int),
+    universal: Option[bool] = none(bool)
+  ): Future[GumroadApiResponseOfferCode] {.async.} =
+  ## Creates a new offer code for a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if name.len == 0:
+    raise newException(GumroadClientError, "name cannot be empty")
+  let payload = GumroadOfferCodeCreateRequest(
+    name: name,
+    amount_off: amountOff,
+    offer_type: offerType,
+    max_purchase_count: maxPurchaseCount,
+    universal: universal
+  )
+  let res: AsyncResponse = await client.httpPost(fmt"products/{productId}/offer_codes", payload)
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseOfferCode)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc putOfferCode*(
+    client: GumroadClient,
+    productId, offerCodeId: string,
+    maxPurchaseCount: Option[int]
+  ): Future[GumroadApiResponseOfferCode] {.async.} =
+  ## Edits an existing offer code for a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if offerCodeId.len == 0:
+    raise newException(GumroadClientError, "offer_code id cannot be empty")
+  let payload = GumroadOfferCodeUpdateRequest(
+    max_purchase_count: maxPurchaseCount
+  )
+  let res: AsyncResponse = await client.httpPut(fmt"products/{productId}/offer_codes/{offerCodeId}", payload)
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseOfferCode)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc deleteOfferCode*(
+    client: GumroadClient,
+    productId, offerCodeId: string
+  ): Future[GumroadApiResponseDeleteOfferCode] {.async.} =
+  ## Permanently deletes an offer code from a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if offerCodeId.len == 0:
+    raise newException(GumroadClientError, "offer_code id cannot be empty")
+  let res: AsyncResponse = await client.httpDelete(fmt"products/{productId}/offer_codes/{offerCodeId}")
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseDeleteOfferCode)
   else:
     raise newException(GumroadClientError, body)
