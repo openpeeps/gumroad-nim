@@ -1,29 +1,36 @@
 <p align="center">
-  <img src="https://github.com/openpeeps/PKG/blob/main/.github/logo.png" width="90px"><br>
-  OpenPeeps repository template for developing libraries,<br>projects and other cool things. 👑 Written in Nim language
+  <picture>
+    <source srcset="https://public-files.gumroad.com/logo/gumroad-dark.svg" media="(prefers-color-scheme: dark)">
+    <source srcset="https://public-files.gumroad.com/logo/gumroad.svg" media="(prefers-color-scheme: light)">
+    <img src="https://public-files.gumroad.com/logo/gumroad.svg" width="320" alt="Gumroad logo">
+  </picture><br>
+  Sell your stuff. See what sticks.<br><br>
+  Gumroad API Client for 👑 Nim language
 </p>
 
 <p align="center">
-  <code>nimble install {PKG}</code>
+  <code>nimble install gumroad</code>
 </p>
 
 <p align="center">
-  <a href="https://github.com/">API reference</a><br>
-  <img src="https://github.com/openpeeps/pistachio/workflows/test/badge.svg" alt="Github Actions">  <img src="https://github.com/openpeeps/pistachio/workflows/docs/badge.svg" alt="Github Actions">
+  <a href="https://openpeeps.github.io/gumroad-nim/">API reference</a><br>
+  <img src="https://github.com/openpeeps/gumroad-nim/workflows/test/badge.svg" alt="Github Actions">  <img src="https://github.com/openpeeps/gumroad-nim/workflows/docs/badge.svg" alt="Github Actions">
 </p>
 
 ## 😍 Key Features
-- [x] Open Source | `MIT` License
-- [x] Written in Nim language
+- Full coverage of [Gumroad API](https://gumroad.com/api) endpoints
+- Support Oauth 2.0 authentication flow
+- Nim async/await for non-blocking API calls
+- Easy-to-use client interface for seamless integration
 
 ## Examples
-...
+
 
 ### ❤ Contributions & Support
-- 🐛 Found a bug? [Create a new Issue](/issues)
-- 👋 Wanna help? [Fork it!](/fork)
+- 🐛 Found a bug? [Create a new Issue](https://github.com/openpeeps/gumroad-nim/issues)
+- 👋 Wanna help? [Fork it!](https://github.com/openpeeps/gumroad-nim/fork)
 - 😎 [Get €20 in cloud credits from Hetzner](https://hetzner.cloud/?ref=Hm0mYGM9NxZ4)
 
 ### 🎩 License
-{PKG} | MIT license. [Made by Humans from OpenPeeps](https://github.com/openpeeps).<br>
+MIT license. [Made by Humans from OpenPeeps](https://github.com/openpeeps).<br>
 Copyright OpenPeeps & Contributors &mdash; All rights reserved.
