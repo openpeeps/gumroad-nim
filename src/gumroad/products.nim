@@ -5,8 +5,6 @@
 #          https://github.com/openpeeps/gumroad-nim
 
 import std/[options, strformat, uri]
-import pkg/isocodes
-
 import ./api
 
 type
@@ -22,6 +20,27 @@ type
     variant_id*: Option[string] ## External ID of the selected variant, if any
     quantity: uint ## Quantity of this item in the bundle
     position: uint ## Order of this item within the bundle
+
+  GumroadCurrency* = enum
+    usd,   ## US Dollar
+    gbp,   ## British Pound
+    eur,   ## Euro
+    jpy,   ## Japanese Yen
+    inr,   ## Indian Rupee
+    aud,   ## Australian Dollar
+    cad,   ## Canadian Dollar
+    hkd,   ## Hong Kong Dollar
+    sgd,   ## Singapore Dollar
+    twd,   ## Taiwan Dollar
+    nzd,   ## New Zealand Dollar
+    brl,   ## Brazilian Real
+    zar,   ## South African Rand
+    chf,   ## Swiss Franc
+    ils,   ## Israeli Shekel
+    php,   ## Philippine Peso
+    krw,   ## South Korean Won
+    pln,   ## Polish Zloty
+    czk    ## Czech Koruna
 
   GumroadProductCover* = object
     id*: string
@@ -78,7 +97,7 @@ type
       ## Price of the product in cents (e.g., 1000 for $10.00)
       # purchasing_power_parity_prices: nil
       # Prices for different regions based on purchasing power parity (PPP)
-    currency*: isocodes.Currency
+    currency*: GumroadCurrency
       ## Currency code for the product price (e.g., "USD")
     short_url: string
       ## Short URL for the product

@@ -10,6 +10,5 @@ srcDir        = "src"
 # Dependencies
 
 requires "nim >= 2.0.0"
-requires "isocodes"
 requires "oauth2"
 requires "openparser"
