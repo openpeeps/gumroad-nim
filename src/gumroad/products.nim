@@ -129,9 +129,9 @@ type
     success*: bool
     covers*: seq[GumroadProductCover]
     main_cover_id*: Option[string]
-proc postProductCover*(
-    client: GumroadClient, productId, url: string
-  ): Future[GumroadApiResponseProductCovers] {.async.} =
+
+proc postProductCover*(client: GumroadClient,
+              productId, url: string): Future[GumroadApiResponseProductCovers] {.async.} =
   ## Adds a cover to a product from a publicly accessible URL.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
@@ -147,9 +147,8 @@ proc postProductCover*(
   else:
     raise newException(GumroadClientError, body)
 
-proc deleteProductCover*(
-    client: GumroadClient, productId, coverId: string
-  ): Future[GumroadApiResponseProductCovers] {.async.} =
+proc deleteProductCover*(client: GumroadClient,
+      productId, coverId: string): Future[GumroadApiResponseProductCovers] {.async.} =
   ## Deletes a cover from a product.
   if productId.len == 0:
     raise newException(GumroadClientError, "product_id cannot be empty")
