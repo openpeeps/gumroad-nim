@@ -37,9 +37,29 @@
 <li><a class="reference external"
           data-doc-search-tag="api: proc addAccessToken(query: var QueryTable; client: GumroadClient)" href="gumroad/api.html#addAccessToken%2CQueryTable%2CGumroadClient">api: proc addAccessToken(query: var QueryTable; client: GumroadClient)</a></li>
           </ul></dd>
+<dt><a name="aud" href="#aud"><span>aud:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.aud" href="gumroad/products.html#aud">products: GumroadCurrency.aud</a></li>
+          </ul></dd>
+<dt><a name="brl" href="#brl"><span>brl:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.brl" href="gumroad/products.html#brl">products: GumroadCurrency.brl</a></li>
+          </ul></dd>
+<dt><a name="cad" href="#cad"><span>cad:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.cad" href="gumroad/products.html#cad">products: GumroadCurrency.cad</a></li>
+          </ul></dd>
+<dt><a name="chf" href="#chf"><span>chf:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.chf" href="gumroad/products.html#chf">products: GumroadCurrency.chf</a></li>
+          </ul></dd>
 <dt><a name="configureOAuth" href="#configureOAuth"><span>configureOAuth:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: proc configureOAuth(client: GumroadClient; clientId, clientSecret: string)" href="gumroad/api.html#configureOAuth%2CGumroadClient%2Cstring%2Cstring">api: proc configureOAuth(client: GumroadClient; clientId, clientSecret: string)</a></li>
+          </ul></dd>
+<dt><a name="czk" href="#czk"><span>czk:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.czk" href="gumroad/products.html#czk">products: GumroadCurrency.czk</a></li>
           </ul></dd>
 <dt><a name="deleteProductCover" href="#deleteProductCover"><span>deleteProductCover:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -73,11 +93,19 @@
 <li><a class="reference external"
           data-doc-search-tag="products: GumroadSubscriptionDuration.durationQuarterly" href="gumroad/products.html#durationQuarterly">products: GumroadSubscriptionDuration.durationQuarterly</a></li>
           </ul></dd>
+<dt><a name="eur" href="#eur"><span>eur:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.eur" href="gumroad/products.html#eur">products: GumroadCurrency.eur</a></li>
+          </ul></dd>
 <dt><a name="exchangeCodeForToken" href="#exchangeCodeForToken"><span>exchangeCodeForToken:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: proc exchangeCodeForToken(clientId, clientSecret, code, redirectUri: string): Future[
     JsonNode]" href="gumroad/api.html#exchangeCodeForToken%2Cstring%2Cstring%2Cstring%2Cstring">api: proc exchangeCodeForToken(clientId, clientSecret, code, redirectUri: string): Future[
     JsonNode]</a></li>
+          </ul></dd>
+<dt><a name="gbp" href="#gbp"><span>gbp:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.gbp" href="gumroad/products.html#gbp">products: GumroadCurrency.gbp</a></li>
           </ul></dd>
 <dt><a name="getAuthorizationUrl" href="#getAuthorizationUrl"><span>getAuthorizationUrl:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -123,6 +151,10 @@
 <li><a class="reference external"
           data-doc-search-tag="api: object GumroadClientError" href="gumroad/api.html#GumroadClientError">api: object GumroadClientError</a></li>
           </ul></dd>
+<dt><a name="GumroadCurrency" href="#GumroadCurrency"><span>GumroadCurrency:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: enum GumroadCurrency" href="gumroad/products.html#GumroadCurrency">products: enum GumroadCurrency</a></li>
+          </ul></dd>
 <dt><a name="GumroadProduct" href="#GumroadProduct"><span>GumroadProduct:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: object GumroadProduct" href="gumroad/products.html#GumroadProduct">products: object GumroadProduct</a></li>
@@ -146,6 +178,10 @@
 <dt><a name="GumroadSubscriptionDuration" href="#GumroadSubscriptionDuration"><span>GumroadSubscriptionDuration:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: enum GumroadSubscriptionDuration" href="gumroad/products.html#GumroadSubscriptionDuration">products: enum GumroadSubscriptionDuration</a></li>
+          </ul></dd>
+<dt><a name="hkd" href="#hkd"><span>hkd:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.hkd" href="gumroad/products.html#hkd">products: GumroadCurrency.hkd</a></li>
           </ul></dd>
 <dt><a name="httpDelete" href="#httpDelete"><span>httpDelete:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -173,17 +209,45 @@
     AsyncResponse]" href="gumroad/api.html#httpPut%2CGumroadClient%2Cstring%2CT">api: proc httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]</a></li>
           </ul></dd>
+<dt><a name="ils" href="#ils"><span>ils:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.ils" href="gumroad/products.html#ils">products: GumroadCurrency.ils</a></li>
+          </ul></dd>
 <dt><a name="initGumroadClient" href="#initGumroadClient"><span>initGumroadClient:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: proc initGumroadClient(): GumroadClient" href="gumroad/api.html#initGumroadClient">api: proc initGumroadClient(): GumroadClient</a></li>
+          </ul></dd>
+<dt><a name="inr" href="#inr"><span>inr:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.inr" href="gumroad/products.html#inr">products: GumroadCurrency.inr</a></li>
           </ul></dd>
 <dt><a name="isEmpty" href="#isEmpty"><span>isEmpty:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc isEmpty(res: GumroadApiResponseProduct): bool" href="gumroad/products.html#isEmpty%2CGumroadApiResponseProduct">products: proc isEmpty(res: GumroadApiResponseProduct): bool</a></li>
           </ul></dd>
+<dt><a name="jpy" href="#jpy"><span>jpy:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.jpy" href="gumroad/products.html#jpy">products: GumroadCurrency.jpy</a></li>
+          </ul></dd>
+<dt><a name="krw" href="#krw"><span>krw:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.krw" href="gumroad/products.html#krw">products: GumroadCurrency.krw</a></li>
+          </ul></dd>
 <dt><a name="len" href="#len"><span>len:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: proc len(res: GumroadApiResponseProduct): int" href="gumroad/products.html#len%2CGumroadApiResponseProduct">products: proc len(res: GumroadApiResponseProduct): int</a></li>
+          </ul></dd>
+<dt><a name="nzd" href="#nzd"><span>nzd:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.nzd" href="gumroad/products.html#nzd">products: GumroadCurrency.nzd</a></li>
+          </ul></dd>
+<dt><a name="php" href="#php"><span>php:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.php" href="gumroad/products.html#php">products: GumroadCurrency.php</a></li>
+          </ul></dd>
+<dt><a name="pln" href="#pln"><span>pln:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.pln" href="gumroad/products.html#pln">products: GumroadCurrency.pln</a></li>
           </ul></dd>
 <dt><a name="postProductCover" href="#postProductCover"><span>postProductCover:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -257,11 +321,27 @@
           expiresIn: Option[int] = none(int))" href="gumroad/api.html#setTokens%2CGumroadClient%2Cstring%2Cstring%2COption%5Bint%5D">api: proc setTokens(client: GumroadClient; accessToken, refreshToken: string;
           expiresIn: Option[int] = none(int))</a></li>
           </ul></dd>
+<dt><a name="sgd" href="#sgd"><span>sgd:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.sgd" href="gumroad/products.html#sgd">products: GumroadCurrency.sgd</a></li>
+          </ul></dd>
+<dt><a name="twd" href="#twd"><span>twd:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.twd" href="gumroad/products.html#twd">products: GumroadCurrency.twd</a></li>
+          </ul></dd>
+<dt><a name="usd" href="#usd"><span>usd:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.usd" href="gumroad/products.html#usd">products: GumroadCurrency.usd</a></li>
+          </ul></dd>
+<dt><a name="zar" href="#zar"><span>zar:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="products: GumroadCurrency.zar" href="gumroad/products.html#zar">products: GumroadCurrency.zar</a></li>
+          </ul></dd>
 </dl>
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 15:08:45 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 15:14:26 UTC</small>
       </div>
     </div>
   </div>

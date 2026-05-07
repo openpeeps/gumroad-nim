@@ -77,6 +77,26 @@
 <li><a class="reference" href="#GumroadApiResponseProductCustomFields" title="GumroadApiResponseProductCustomFields = object
   success*: bool
   custom_fields*: seq[GumroadProductCustomField]">GumroadApiResponseProductCustomFields</a></li>
+<li><a class="reference" href="#GumroadCurrency" title="GumroadCurrency = enum
+  usd,                      ## US Dollar
+  gbp,                      ## British Pound
+  eur,                      ## Euro
+  jpy,                      ## Japanese Yen
+  inr,                      ## Indian Rupee
+  aud,                      ## Australian Dollar
+  cad,                      ## Canadian Dollar
+  hkd,                      ## Hong Kong Dollar
+  sgd,                      ## Singapore Dollar
+  twd,                      ## Taiwan Dollar
+  nzd,                      ## New Zealand Dollar
+  brl,                      ## Brazilian Real
+  zar,                      ## South African Rand
+  chf,                      ## Swiss Franc
+  ils,                      ## Israeli Shekel
+  php,                      ## Philippine Peso
+  krw,                      ## South Korean Won
+  pln,                      ## Polish Zloty
+  czk                        ## Czech Koruna">GumroadCurrency</a></li>
 <li><a class="reference" href="#GumroadProduct" title="GumroadProduct = object
   custom_permalink*: Option[string] ## Custom URL slug for the product
   custom_receipt*: Option[string] ## Custom receipt text
@@ -90,7 +110,7 @@
   preview_url*: Option[string] ## URL for previewing the product
   require_shipping*: bool    ## Whether the product requires shipping
   published*: bool           ## Whether the product is published and available for purchase
-  currency*: isocodes.Currency ## Currency code for the product price (e.g., &quot;USD&quot;)
+  currency*: GumroadCurrency ## Currency code for the product price (e.g., &quot;USD&quot;)
   covers*: seq[GumroadProductCover] ## List of cover images for the product
   main_cover_id*: Option[string] ## ID of the main cover image for the product
   bundle_products*: seq[GumroadProductBundleProduct] ## List of products included in a bundle (if the product is a bundle)">GumroadProduct</a></li>
@@ -250,6 +270,33 @@
     
   </dd>
 </div>
+<div id="GumroadCurrency">
+  <dt><pre><a href="#GumroadCurrency"><span class="Identifier">GumroadCurrency</span></a> <span class="Other">=</span> <span class="Keyword">enum</span>
+  <span class="Identifier">usd</span><span class="Other">,</span>                      <span class="Comment">## US Dollar</span>
+  <span class="Identifier">gbp</span><span class="Other">,</span>                      <span class="Comment">## British Pound</span>
+  <span class="Identifier">eur</span><span class="Other">,</span>                      <span class="Comment">## Euro</span>
+  <span class="Identifier">jpy</span><span class="Other">,</span>                      <span class="Comment">## Japanese Yen</span>
+  <span class="Identifier">inr</span><span class="Other">,</span>                      <span class="Comment">## Indian Rupee</span>
+  <span class="Identifier">aud</span><span class="Other">,</span>                      <span class="Comment">## Australian Dollar</span>
+  <span class="Identifier">cad</span><span class="Other">,</span>                      <span class="Comment">## Canadian Dollar</span>
+  <span class="Identifier">hkd</span><span class="Other">,</span>                      <span class="Comment">## Hong Kong Dollar</span>
+  <span class="Identifier">sgd</span><span class="Other">,</span>                      <span class="Comment">## Singapore Dollar</span>
+  <span class="Identifier">twd</span><span class="Other">,</span>                      <span class="Comment">## Taiwan Dollar</span>
+  <span class="Identifier">nzd</span><span class="Other">,</span>                      <span class="Comment">## New Zealand Dollar</span>
+  <span class="Identifier">brl</span><span class="Other">,</span>                      <span class="Comment">## Brazilian Real</span>
+  <span class="Identifier">zar</span><span class="Other">,</span>                      <span class="Comment">## South African Rand</span>
+  <span class="Identifier">chf</span><span class="Other">,</span>                      <span class="Comment">## Swiss Franc</span>
+  <span class="Identifier">ils</span><span class="Other">,</span>                      <span class="Comment">## Israeli Shekel</span>
+  <span class="Identifier">php</span><span class="Other">,</span>                      <span class="Comment">## Philippine Peso</span>
+  <span class="Identifier">krw</span><span class="Other">,</span>                      <span class="Comment">## South Korean Won</span>
+  <span class="Identifier">pln</span><span class="Other">,</span>                      <span class="Comment">## Polish Zloty</span>
+  <span class="Identifier">czk</span>                        <span class="Comment">## Czech Koruna</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
 <div id="GumroadProduct">
   <dt><pre><a href="#GumroadProduct"><span class="Identifier">GumroadProduct</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">custom_permalink</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Comment">## Custom URL slug for the product</span>
@@ -264,7 +311,7 @@
   <span class="Identifier">preview_url</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Comment">## URL for previewing the product</span>
   <span class="Identifier">require_shipping</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>    <span class="Comment">## Whether the product requires shipping</span>
   <span class="Identifier">published</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span>           <span class="Comment">## Whether the product is published and available for purchase</span>
-  <span class="Identifier">currency</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">isocodes</span><span class="Other">.</span><span class="Identifier">Currency</span> <span class="Comment">## Currency code for the product price (e.g., &quot;USD&quot;)</span>
+  <span class="Identifier">currency</span><span class="Operator">*</span><span class="Other">:</span> <a href="#GumroadCurrency"><span class="Identifier">GumroadCurrency</span></a> <span class="Comment">## Currency code for the product price (e.g., &quot;USD&quot;)</span>
   <span class="Identifier">covers</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><a href="#GumroadProductCover"><span class="Identifier">GumroadProductCover</span></a><span class="Other">]</span> <span class="Comment">## List of cover images for the product</span>
   <span class="Identifier">main_cover_id</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">Option</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Comment">## ID of the main cover image for the product</span>
   <span class="Identifier">bundle_products</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><a href="#GumroadProductBundleProduct"><span class="Identifier">GumroadProductBundleProduct</span></a><span class="Other">]</span> <span class="Comment">## List of products included in a bundle (if the product is a bundle)</span></pre></dt>
@@ -481,7 +528,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 15:08:45 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 15:14:26 UTC</small>
       </div>
     </div>
   </div>
