@@ -1,2 +1,2 @@
-import ./gumroad/[api, products]
-export api, products
+import ./gumroad/[api, products, files, earnings]
+export api, products, files, earnings

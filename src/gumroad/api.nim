@@ -11,7 +11,7 @@ import std/[asyncdispatch, httpclient, times,
 import pkg/oauth2
 import pkg/openparser/json
 
-export asyncdispatch, httpclient, json, options, times, oauth2
+export asyncdispatch, httpclient, json, options, times, oauth2, tables
 
 type
   GumroadScope* = enum
