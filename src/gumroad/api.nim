@@ -233,6 +233,18 @@ proc httpDelete*(client: GumroadClient, endpoint: string): Future[AsyncResponse]
     let retryUrl = client.baseUri & endpoint & $retryQ
     result = await client.client.request(retryUrl, httpMethod = HttpDelete)
 
+proc httpPut*[T](client: GumroadClient, endpoint: string, body: T): Future[AsyncResponse] {.async.} =
+  ## PUT with automatic token refresh on 401.
+  var q = initOrderedTable[string, string]()
+  addAccessToken(q, client)
+  let url = client.baseUri & endpoint & $q
+  result = await client.client.request(url, httpMethod = HttpPut, body = json.toJson(body))
+
+  if result.code == Http401 and await client.tryAutoRefresh():
+    var retryQ = initOrderedTable[string, string]()
+    addAccessToken(retryQ, client)
+    let retryUrl = client.baseUri & endpoint & $retryQ
+    result = await client.client.request(retryUrl, httpMethod = HttpPut, body = json.toJson(body))
 
 proc initGumroadClient*: GumroadClient =
   ## Creates a new `GumroadClient` with the provided API key. The API key is included in the Authorization header as

@@ -4,7 +4,7 @@
 #          Made by Humans from OpenPeeps
 #          https://github.com/openpeeps/gumroad-nim
 
-import std/options
+import std/[options, strformat, uri]
 import pkg/isocodes
 
 import ./api
@@ -139,7 +139,7 @@ proc postProductCover*(client: GumroadClient,
     raise newException(GumroadClientError, "url cannot be empty")
 
   let payload = GumroadProductCoverRequest(url: url)
-  let res: AsyncResponse = await client.httpPost("products/" & productId & "/covers", payload)
+  let res: AsyncResponse = await client.httpPost(fmt"products/{productId}/covers", payload)
   let body = await res.body
   case res.code:
   of Http200:
@@ -155,11 +155,122 @@ proc deleteProductCover*(client: GumroadClient,
   if coverId.len == 0:
     raise newException(GumroadClientError, "cover_id cannot be empty")
 
-  let endpoint = "products/" & productId & "/covers/" & coverId
-  let res: AsyncResponse = await client.httpDelete(endpoint)
+  let res: AsyncResponse = await client.httpDelete(fmt"products/{productId}/covers/{coverId}")
   let body = await res.body
   case res.code:
   of Http200:
     result = fromJson(body, GumroadApiResponseProductCovers)
+  else:
+    raise newException(GumroadClientError, body)
+
+#
+# Product Custom fields API
+#
+type
+
+  GumroadProductCustomField* = object
+    name*: string
+    required*: string
+    variant*: Option[string]
+
+  GumroadProductCustomFieldCreateRequest = object
+    name*: string
+    required*: bool
+    variant*: Option[string]
+
+  GumroadProductCustomFieldUpdateRequest = object
+    required*: bool
+    variant*: Option[string]
+    name*: Option[string]
+
+  GumroadApiResponseProductCustomFields* = object
+    success*: bool
+    custom_fields*: seq[GumroadProductCustomField]
+
+  GumroadApiResponseProductCustomField* = object
+    success*: bool
+    custom_field*: GumroadProductCustomField
+
+  GumroadApiResponseDeleteProductCustomField* = object
+    success*: bool
+    message*: string
+
+
+proc getProductCustomFields*(
+    client: GumroadClient, productId: string
+  ): Future[GumroadApiResponseProductCustomFields] {.async.} =
+  ## Retrieves all custom fields for a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  let res: AsyncResponse = await client.httpGet(fmt"products/{productId}/custom_fields")
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseProductCustomFields)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc postProductCustomField*(
+    client: GumroadClient,
+    productId, name: string,
+    required: bool,
+    variant: Option[string] = none(string)
+  ): Future[GumroadApiResponseProductCustomField] {.async.} =
+  ## Creates a custom field for a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if name.len == 0:
+    raise newException(GumroadClientError, "name cannot be empty")
+  let payload = GumroadProductCustomFieldCreateRequest(
+    name: name,
+    required: required,
+    variant: variant
+  )
+
+  let res: AsyncResponse = await client.httpPost(fmt"products/{productId}/custom_fields", payload)
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseProductCustomField)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc putProductCustomField*(client: GumroadClient, productId, fieldName: string,
+        required: bool, variant, name: Option[string] = none(string)
+  ): Future[GumroadApiResponseProductCustomField] {.async.} =
+  ## Updates an existing custom field.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if fieldName.len == 0:
+    raise newException(GumroadClientError, "custom_field name cannot be empty")
+
+  let payload = GumroadProductCustomFieldUpdateRequest(
+    required: required,
+    variant: variant,
+    name: name
+  )
+
+  let fieldNameEncoded = fieldName.encodeUrl()
+  let res: AsyncResponse = await client.httpPut(fmt"products/{productId}/custom_fields/{fieldNameEncoded}", payload)
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseProductCustomField)
+  else:
+    raise newException(GumroadClientError, body)
+
+proc deleteProductCustomField*(client: GumroadClient,
+        productId, fieldName: string): Future[GumroadApiResponseDeleteProductCustomField] {.async.} =
+  ## Permanently deletes a custom field from a product.
+  if productId.len == 0:
+    raise newException(GumroadClientError, "product_id cannot be empty")
+  if fieldName.len == 0:
+    raise newException(GumroadClientError, "custom_field name cannot be empty")
+  let fieldNameEncoded = fieldName.encodeUrl()
+  let res: AsyncResponse = await client.httpDelete(fmt"products/{productId}/custom_fields/{fieldNameEncoded}")
+  let body = await res.body
+  case res.code:
+  of Http200:
+    result = fromJson(body, GumroadApiResponseDeleteProductCustomField)
   else:
     raise newException(GumroadClientError, body)
