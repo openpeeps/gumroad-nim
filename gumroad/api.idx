@@ -1,0 +1,29 @@
+nimTitle	api	gumroad/api.html	module gumroad/api		0
+nim	scopeAccount	gumroad/api.html#scopeAccount	GumroadScope.scopeAccount		17
+nim	scopeViewProfile	gumroad/api.html#scopeViewProfile	GumroadScope.scopeViewProfile		17
+nim	scopeEditProducts	gumroad/api.html#scopeEditProducts	GumroadScope.scopeEditProducts		17
+nim	scopeViewSales	gumroad/api.html#scopeViewSales	GumroadScope.scopeViewSales		17
+nim	scopeViewPayouts	gumroad/api.html#scopeViewPayouts	GumroadScope.scopeViewPayouts		17
+nim	scopeViewTaxData	gumroad/api.html#scopeViewTaxData	GumroadScope.scopeViewTaxData		17
+nim	scopeMarkSalesAsShipped	gumroad/api.html#scopeMarkSalesAsShipped	GumroadScope.scopeMarkSalesAsShipped		17
+nim	scopeEditSales	gumroad/api.html#scopeEditSales	GumroadScope.scopeEditSales		17
+nim	GumroadScope	gumroad/api.html#GumroadScope	enum GumroadScope		17
+nim	GumroadClient	gumroad/api.html#GumroadClient	type GumroadClient		36
+nim	QueryTable	gumroad/api.html#QueryTable	type QueryTable		55
+nim	GumroadClientError	gumroad/api.html#GumroadClientError	object GumroadClientError		59
+nim	getAuthorizationUrl	gumroad/api.html#getAuthorizationUrl,string,string,seq[GumroadScope],string	proc getAuthorizationUrl(clientId, redirectUri: string; scopes: seq[GumroadScope];\n                    state = ""): string		68
+nim	exchangeCodeForToken	gumroad/api.html#exchangeCodeForToken,string,string,string,string	proc exchangeCodeForToken(clientId, clientSecret, code, redirectUri: string): Future[\n    JsonNode]		81
+nim	refreshAccessToken	gumroad/api.html#refreshAccessToken,string,string,string	proc refreshAccessToken(clientId, clientSecret, refreshToken: string): Future[\n    JsonNode]		101
+nim	`$`	gumroad/api.html#$,QueryTable	proc `$`(query: QueryTable): string		121
+nim	configureOAuth	gumroad/api.html#configureOAuth,GumroadClient,string,string	proc configureOAuth(client: GumroadClient; clientId, clientSecret: string)		127
+nim	setTokens	gumroad/api.html#setTokens,GumroadClient,string,string,Option[int]	proc setTokens(client: GumroadClient; accessToken, refreshToken: string;\n          expiresIn: Option[int] = none(int))		132
+nim	addAccessToken	gumroad/api.html#addAccessToken,QueryTable,GumroadClient	proc addAccessToken(query: var QueryTable; client: GumroadClient)		140
+nim	httpGet	gumroad/api.html#httpGet,GumroadClient,string,QueryTable	proc httpGet(client: GumroadClient; endpoint: string; query: QueryTable): Future[\n    AsyncResponse]		171
+nim	httpGet	gumroad/api.html#httpGet,GumroadClient,string	proc httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]		184
+nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string,T	proc httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[\n    AsyncResponse]		197
+nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string	proc httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]		210
+nim	httpDelete	gumroad/api.html#httpDelete,GumroadClient,string	proc httpDelete(client: GumroadClient; endpoint: string): Future[AsyncResponse]		223
+nim	httpPut	gumroad/api.html#httpPut,GumroadClient,string,T	proc httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[\n    AsyncResponse]		236
+nim	initGumroadClient	gumroad/api.html#initGumroadClient	proc initGumroadClient(): GumroadClient		249
+nimgrp	httppost	gumroad/api.html#httpPost-procs-all	proc		197
+nimgrp	httpget	gumroad/api.html#httpGet-procs-all	proc		170

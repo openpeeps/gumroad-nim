@@ -1,0 +1,25 @@
+nimTitle	products	gumroad/products.html	module gumroad/products		0
+nim	durationMonthly	gumroad/products.html#durationMonthly	GumroadSubscriptionDuration.durationMonthly		13
+nim	durationQuarterly	gumroad/products.html#durationQuarterly	GumroadSubscriptionDuration.durationQuarterly		13
+nim	durationBiannually	gumroad/products.html#durationBiannually	GumroadSubscriptionDuration.durationBiannually		13
+nim	durationAnnually	gumroad/products.html#durationAnnually	GumroadSubscriptionDuration.durationAnnually		13
+nim	durationEveryTwoYears	gumroad/products.html#durationEveryTwoYears	GumroadSubscriptionDuration.durationEveryTwoYears		13
+nim	GumroadSubscriptionDuration	gumroad/products.html#GumroadSubscriptionDuration	enum GumroadSubscriptionDuration		13
+nim	GumroadProductBundleProduct	gumroad/products.html#GumroadProductBundleProduct	object GumroadProductBundleProduct		20
+nim	GumroadProductCover	gumroad/products.html#GumroadProductCover	object GumroadProductCover		26
+nim	GumroadProduct	gumroad/products.html#GumroadProduct	object GumroadProduct		48
+nim	GumroadApiResponseProduct	gumroad/products.html#GumroadApiResponseProduct	object GumroadApiResponseProduct		99
+nim	isEmpty	gumroad/products.html#isEmpty,GumroadApiResponseProduct	proc isEmpty(res: GumroadApiResponseProduct): bool		103
+nim	len	gumroad/products.html#len,GumroadApiResponseProduct	proc len(res: GumroadApiResponseProduct): int		107
+nim	getProducts	gumroad/products.html#getProducts,GumroadClient	proc getProducts(client: GumroadClient): Future[GumroadApiResponseProduct]		111
+nim	GumroadApiResponseProductCovers	gumroad/products.html#GumroadApiResponseProductCovers	object GumroadApiResponseProductCovers		128
+nim	postProductCover	gumroad/products.html#postProductCover,GumroadClient,string,string	proc postProductCover(client: GumroadClient; productId, url: string): Future[\n    GumroadApiResponseProductCovers]		134
+nim	deleteProductCover	gumroad/products.html#deleteProductCover,GumroadClient,string,string	proc deleteProductCover(client: GumroadClient; productId, coverId: string): Future[\n    GumroadApiResponseProductCovers]		151
+nim	GumroadProductCustomField	gumroad/products.html#GumroadProductCustomField	object GumroadProductCustomField		171
+nim	GumroadApiResponseProductCustomFields	gumroad/products.html#GumroadApiResponseProductCustomFields	object GumroadApiResponseProductCustomFields		186
+nim	GumroadApiResponseProductCustomField	gumroad/products.html#GumroadApiResponseProductCustomField	object GumroadApiResponseProductCustomField		190
+nim	GumroadApiResponseDeleteProductCustomField	gumroad/products.html#GumroadApiResponseDeleteProductCustomField	object GumroadApiResponseDeleteProductCustomField		194
+nim	getProductCustomFields	gumroad/products.html#getProductCustomFields,GumroadClient,string	proc getProductCustomFields(client: GumroadClient; productId: string): Future[\n    GumroadApiResponseProductCustomFields]		201
+nim	postProductCustomField	gumroad/products.html#postProductCustomField,GumroadClient,string,string,bool,Option[string]	proc postProductCustomField(client: GumroadClient; productId, name: string;\n                       required: bool; variant: Option[string] = none(string)): Future[\n    GumroadApiResponseProductCustomField]		218
+nim	putProductCustomField	gumroad/products.html#putProductCustomField,GumroadClient,string,string,bool,Option[string],Option[string]	proc putProductCustomField(client: GumroadClient; productId, fieldName: string;\n                      required: bool;\n                      variant, name: Option[string] = none(string)): Future[\n    GumroadApiResponseProductCustomField]		240
+nim	deleteProductCustomField	gumroad/products.html#deleteProductCustomField,GumroadClient,string,string	proc deleteProductCustomField(client: GumroadClient; productId, fieldName: string): Future[\n    GumroadApiResponseDeleteProductCustomField]		263
