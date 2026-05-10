@@ -28,10 +28,10 @@
     <label for="nav-toggle" id="nav-overlay"></label>
     <div class="container">
       <h1 class="title">Index</h1>
-      Modules: <a href="index.html">gumroad</a>, <a href="gumroad/api.html">gumroad/api</a>, <a href="gumroad/earnings.html">gumroad/earnings</a>, <a href="gumroad/files.html">gumroad/files</a>, <a href="gumroad/products.html">gumroad/products</a>.<br/><p /><h2>API symbols</h2>
+      Modules: <a href="index.html">gumroad</a>, <a href="gumroad/api.html">gumroad/api</a>, <a href="gumroad/earnings.html">gumroad/earnings</a>, <a href="gumroad/files.html">gumroad/files</a>, <a href="gumroad/licenses.html">gumroad/licenses</a>, <a href="gumroad/products.html">gumroad/products</a>.<br/><p /><h2>API symbols</h2>
 <dl><dt><a name="%60%24%60" href="#%60%24%60"><span>`$`:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
-          data-doc-search-tag="api: proc `$`(query: QueryTable): string" href="gumroad/api.html#%24%2CQueryTable">api: proc `$`(query: QueryTable): string</a></li>
+          data-doc-search-tag="api: proc `$`(query: var QueryTable): string" href="gumroad/api.html#%24%2CQueryTable">api: proc `$`(query: var QueryTable): string</a></li>
           </ul></dd>
 <dt><a name="abortAccepted" href="#abortAccepted"><span>abortAccepted:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -209,6 +209,10 @@
 <li><a class="reference external"
           data-doc-search-tag="products: object GumroadApiResponseProductsCustomFields" href="gumroad/products.html#GumroadApiResponseProductsCustomFields">products: object GumroadApiResponseProductsCustomFields</a></li>
           </ul></dd>
+<dt><a name="GumroadCard" href="#GumroadCard"><span>GumroadCard:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: object GumroadCard" href="gumroad/licenses.html#GumroadCard">licenses: object GumroadCard</a></li>
+          </ul></dd>
 <dt><a name="GumroadClient" href="#GumroadClient"><span>GumroadClient:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: type GumroadClient" href="gumroad/api.html#GumroadClient">api: type GumroadClient</a></li>
@@ -221,6 +225,10 @@
 <li><a class="reference external"
           data-doc-search-tag="products: enum GumroadCurrency" href="gumroad/products.html#GumroadCurrency">products: enum GumroadCurrency</a></li>
           </ul></dd>
+<dt><a name="GumroadCustomField" href="#GumroadCustomField"><span>GumroadCustomField:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: object GumroadCustomField" href="gumroad/licenses.html#GumroadCustomField">licenses: object GumroadCustomField</a></li>
+          </ul></dd>
 <dt><a name="GumroadFileAbortStatus" href="#GumroadFileAbortStatus"><span>GumroadFileAbortStatus:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="files: enum GumroadFileAbortStatus" href="gumroad/files.html#GumroadFileAbortStatus">files: enum GumroadFileAbortStatus</a></li>
@@ -232,6 +240,10 @@
 <dt><a name="GumroadFilePresignPart" href="#GumroadFilePresignPart"><span>GumroadFilePresignPart:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="files: object GumroadFilePresignPart" href="gumroad/files.html#GumroadFilePresignPart">files: object GumroadFilePresignPart</a></li>
+          </ul></dd>
+<dt><a name="GumroadLicense" href="#GumroadLicense"><span>GumroadLicense:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: object GumroadLicense" href="gumroad/licenses.html#GumroadLicense">licenses: object GumroadLicense</a></li>
           </ul></dd>
 <dt><a name="GumroadMaxFileSizeBytes" href="#GumroadMaxFileSizeBytes"><span>GumroadMaxFileSizeBytes:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -265,6 +277,10 @@
 <li><a class="reference external"
           data-doc-search-tag="products: enum GumroadProductType" href="gumroad/products.html#GumroadProductType">products: enum GumroadProductType</a></li>
           </ul></dd>
+<dt><a name="GumroadPurchase" href="#GumroadPurchase"><span>GumroadPurchase:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: object GumroadPurchase" href="gumroad/licenses.html#GumroadPurchase">licenses: object GumroadPurchase</a></li>
+          </ul></dd>
 <dt><a name="GumroadScope" href="#GumroadScope"><span>GumroadScope:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: enum GumroadScope" href="gumroad/api.html#GumroadScope">api: enum GumroadScope</a></li>
@@ -289,13 +305,17 @@
 <li><a class="reference external"
           data-doc-search-tag="api: proc httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]" href="gumroad/api.html#httpGet%2CGumroadClient%2Cstring">api: proc httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]</a></li>
           <li><a class="reference external"
-          data-doc-search-tag="api: proc httpGet(client: GumroadClient; endpoint: string; query: QueryTable): Future[
-    AsyncResponse]" href="gumroad/api.html#httpGet%2CGumroadClient%2Cstring%2CQueryTable">api: proc httpGet(client: GumroadClient; endpoint: string; query: QueryTable): Future[
+          data-doc-search-tag="api: proc httpGet(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]" href="gumroad/api.html#httpGet%2CGumroadClient%2Cstring%2CQueryTable">api: proc httpGet(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
     AsyncResponse]</a></li>
           </ul></dd>
 <dt><a name="httpPost" href="#httpPost"><span>httpPost:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="api: proc httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]" href="gumroad/api.html#httpPost%2CGumroadClient%2Cstring">api: proc httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]</a></li>
+          <li><a class="reference external"
+          data-doc-search-tag="api: proc httpPost(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]" href="gumroad/api.html#httpPost%2CGumroadClient%2Cstring%2CQueryTable">api: proc httpPost(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]</a></li>
           <li><a class="reference external"
           data-doc-search-tag="api: proc httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]" href="gumroad/api.html#httpPost%2CGumroadClient%2Cstring%2CT">api: proc httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[
@@ -303,6 +323,10 @@
           </ul></dd>
 <dt><a name="httpPut" href="#httpPut"><span>httpPut:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
+          data-doc-search-tag="api: proc httpPut(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]" href="gumroad/api.html#httpPut%2CGumroadClient%2Cstring%2CQueryTable">api: proc httpPut(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]</a></li>
+          <li><a class="reference external"
           data-doc-search-tag="api: proc httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]" href="gumroad/api.html#httpPut%2CGumroadClient%2Cstring%2CT">api: proc httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]</a></li>
@@ -364,6 +388,12 @@
     GumroadApiResponseFileComplete]" href="gumroad/files.html#postCompleteFileUpload%2CGumroadClient%2Cstring%2Cstring%2Cseq%5BGumroadFileCompletePart%5D">files: proc postCompleteFileUpload(client: GumroadClient; uploadId, key: string;
                        parts: seq[GumroadFileCompletePart]): Future[
     GumroadApiResponseFileComplete]</a></li>
+          </ul></dd>
+<dt><a name="postLicense" href="#postLicense"><span>postLicense:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: proc postLicense(client: GumroadClient; productId, licenseKey: string;
+            incrementUses: Option[bool] = none(bool)): Future[GumroadLicense]" href="gumroad/licenses.html#postLicense%2CGumroadClient%2Cstring%2Cstring%2COption%5Bbool%5D">licenses: proc postLicense(client: GumroadClient; productId, licenseKey: string;
+            incrementUses: Option[bool] = none(bool)): Future[GumroadLicense]</a></li>
           </ul></dd>
 <dt><a name="postOfferCode" href="#postOfferCode"><span>postOfferCode:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -438,6 +468,24 @@
 <dt><a name="ProseMirrorDocument" href="#ProseMirrorDocument"><span>ProseMirrorDocument:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
           data-doc-search-tag="products: object ProseMirrorDocument" href="gumroad/products.html#ProseMirrorDocument">products: object ProseMirrorDocument</a></li>
+          </ul></dd>
+<dt><a name="putLicenseDecrementUses" href="#putLicenseDecrementUses"><span>putLicenseDecrementUses:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: proc putLicenseDecrementUses(client: GumroadClient; productId, licenseKey: string): Future[
+    GumroadLicense]" href="gumroad/licenses.html#putLicenseDecrementUses%2CGumroadClient%2Cstring%2Cstring">licenses: proc putLicenseDecrementUses(client: GumroadClient; productId, licenseKey: string): Future[
+    GumroadLicense]</a></li>
+          </ul></dd>
+<dt><a name="putLicenseDisable" href="#putLicenseDisable"><span>putLicenseDisable:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: proc putLicenseDisable(client: GumroadClient; productId, licenseKey: string): Future[
+    GumroadLicense]" href="gumroad/licenses.html#putLicenseDisable%2CGumroadClient%2Cstring%2Cstring">licenses: proc putLicenseDisable(client: GumroadClient; productId, licenseKey: string): Future[
+    GumroadLicense]</a></li>
+          </ul></dd>
+<dt><a name="putLicenseEnable" href="#putLicenseEnable"><span>putLicenseEnable:</span></a></dt><dd><ul class="simple">
+<li><a class="reference external"
+          data-doc-search-tag="licenses: proc putLicenseEnable(client: GumroadClient; productId, licenseKey: string): Future[
+    GumroadLicense]" href="gumroad/licenses.html#putLicenseEnable%2CGumroadClient%2Cstring%2Cstring">licenses: proc putLicenseEnable(client: GumroadClient; productId, licenseKey: string): Future[
+    GumroadLicense]</a></li>
           </ul></dd>
 <dt><a name="putOfferCode" href="#putOfferCode"><span>putOfferCode:</span></a></dt><dd><ul class="simple">
 <li><a class="reference external"
@@ -527,7 +575,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 16:10:17 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-10 08:41:34 UTC</small>
       </div>
     </div>
   </div>

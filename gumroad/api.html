@@ -80,7 +80,7 @@
     <summary><a class="reference reference-toplevel" href="#12" id="62">Procs</a></summary>
     <ul class="simple simple-toc-section">
       <ul class="simple nested-toc-section">$
-  <li><a class="reference" href="#%24%2CQueryTable" title="`$`(query: QueryTable): string">`$`(query: QueryTable): string</a></li>
+  <li><a class="reference" href="#%24%2CQueryTable" title="`$`(query: var QueryTable): string">`$`(query: var QueryTable): string</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">addAccessToken
@@ -109,20 +109,26 @@
 </ul>
 <ul class="simple nested-toc-section">httpGet
   <li><a class="reference" href="#httpGet%2CGumroadClient%2Cstring" title="httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]">httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]</a></li>
-<li><a class="reference" href="#httpGet%2CGumroadClient%2Cstring%2CQueryTable" title="httpGet(client: GumroadClient; endpoint: string; query: QueryTable): Future[
-    AsyncResponse]">httpGet(client: GumroadClient; endpoint: string; query: QueryTable): Future[
+<li><a class="reference" href="#httpGet%2CGumroadClient%2Cstring%2CQueryTable" title="httpGet(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]">httpGet(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
     AsyncResponse]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">httpPost
   <li><a class="reference" href="#httpPost%2CGumroadClient%2Cstring" title="httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]">httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]</a></li>
+<li><a class="reference" href="#httpPost%2CGumroadClient%2Cstring%2CQueryTable" title="httpPost(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]">httpPost(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]</a></li>
 <li><a class="reference" href="#httpPost%2CGumroadClient%2Cstring%2CT" title="httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]">httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">httpPut
-  <li><a class="reference" href="#httpPut%2CGumroadClient%2Cstring%2CT" title="httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[
+  <li><a class="reference" href="#httpPut%2CGumroadClient%2Cstring%2CQueryTable" title="httpPut(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]">httpPut(client: GumroadClient; endpoint: string; query: var QueryTable): Future[
+    AsyncResponse]</a></li>
+<li><a class="reference" href="#httpPut%2CGumroadClient%2Cstring%2CT" title="httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]">httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[
     AsyncResponse]</a></li>
 
@@ -208,7 +214,8 @@
   <dl class="item">
     <div id="$-procs-all">
   <div id="$,QueryTable">
-  <dt><pre><span class="Keyword">proc</span> <a href="#%24%2CQueryTable"><span class="Identifier">`$`</span></a><span class="Other">(</span><span class="Identifier">query</span><span class="Other">:</span> <a href="#QueryTable"><span class="Identifier">QueryTable</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">string</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dt><pre><span class="Keyword">proc</span> <a href="#%24%2CQueryTable"><span class="Identifier">`$`</span></a><span class="Other">(</span><span class="Identifier">query</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#QueryTable"><span class="Identifier">QueryTable</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">string</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Convert <tt class="docutils literal"><span class="pre"><span class="Identifier">query</span></span></tt> QueryTable to string
@@ -301,7 +308,7 @@
   </dd>
 </div>
 <div id="httpGet,GumroadClient,string,QueryTable">
-  <dt><pre><span class="Keyword">proc</span> <a href="#httpGet%2CGumroadClient%2Cstring%2CQueryTable"><span class="Identifier">httpGet</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">endpoint</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">query</span><span class="Other">:</span> <a href="#QueryTable"><span class="Identifier">QueryTable</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+  <dt><pre><span class="Keyword">proc</span> <a href="#httpGet%2CGumroadClient%2Cstring%2CQueryTable"><span class="Identifier">httpGet</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">endpoint</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">query</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#QueryTable"><span class="Identifier">QueryTable</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
     <span class="Identifier">AsyncResponse</span><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span>
     <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span>
     <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span>
@@ -328,6 +335,18 @@
     
   </dd>
 </div>
+<div id="httpPost,GumroadClient,string,QueryTable">
+  <dt><pre><span class="Keyword">proc</span> <a href="#httpPost%2CGumroadClient%2Cstring%2CQueryTable"><span class="Identifier">httpPost</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">endpoint</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">query</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#QueryTable"><span class="Identifier">QueryTable</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <span class="Identifier">AsyncResponse</span><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span>
+    <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span>
+    <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span>
+    <span class="Identifier">TimeEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    POST with automatic token refresh on 401.
+    
+  </dd>
+</div>
 <div id="httpPost,GumroadClient,string,T">
   <dt><pre><span class="Keyword">proc</span> <a href="#httpPost%2CGumroadClient%2Cstring%2CT"><span class="Identifier">httpPost</span></a><span class="Other">[</span><span class="Identifier">T</span><span class="Other">]</span><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">endpoint</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">body</span><span class="Other">:</span> <span class="Identifier">T</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
     <span class="Identifier">AsyncResponse</span><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span></span>.}</pre></dt>
@@ -340,7 +359,19 @@
 
 </div>
 <div id="httpPut-procs-all">
-  <div id="httpPut,GumroadClient,string,T">
+  <div id="httpPut,GumroadClient,string,QueryTable">
+  <dt><pre><span class="Keyword">proc</span> <a href="#httpPut%2CGumroadClient%2Cstring%2CQueryTable"><span class="Identifier">httpPut</span></a><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">endpoint</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">query</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#QueryTable"><span class="Identifier">QueryTable</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
+    <span class="Identifier">AsyncResponse</span><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span>
+    <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">HttpRequestError</span><span class="Other">,</span> <span class="Identifier">LibraryError</span><span class="Other">,</span> <span class="Identifier">SslError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">,</span> <span class="Identifier">IOError</span><span class="Other">,</span>
+    <span class="Identifier">ProtocolError</span><span class="Other">,</span> <span class="Identifier">JsonParsingError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">,</span>
+    <span class="Identifier">TimeEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    PUT with automatic token refresh on 401.
+    
+  </dd>
+</div>
+<div id="httpPut,GumroadClient,string,T">
   <dt><pre><span class="Keyword">proc</span> <a href="#httpPut%2CGumroadClient%2Cstring%2CT"><span class="Identifier">httpPut</span></a><span class="Other">[</span><span class="Identifier">T</span><span class="Other">]</span><span class="Other">(</span><span class="Identifier">client</span><span class="Other">:</span> <a href="#GumroadClient"><span class="Identifier">GumroadClient</span></a><span class="Other">;</span> <span class="Identifier">endpoint</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">body</span><span class="Other">:</span> <span class="Identifier">T</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">Future</span><span class="Other">[</span>
     <span class="Identifier">AsyncResponse</span><span class="Other">]</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">stackTrace</span><span class="Other">:</span> <span class="DecNumber">false</span></span>.}</pre></dt>
   <dd>
@@ -402,7 +433,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-07 16:10:17 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-05-10 08:41:34 UTC</small>
       </div>
     </div>
   </div>

@@ -1,0 +1,9 @@
+nimTitle	licenses	gumroad/licenses.html	module gumroad/licenses		0
+nim	GumroadCard	gumroad/licenses.html#GumroadCard	object GumroadCard		10
+nim	GumroadCustomField	gumroad/licenses.html#GumroadCustomField	object GumroadCustomField		14
+nim	GumroadPurchase	gumroad/licenses.html#GumroadPurchase	object GumroadPurchase		17
+nim	GumroadLicense	gumroad/licenses.html#GumroadLicense	object GumroadLicense		54
+nim	postLicense	gumroad/licenses.html#postLicense,GumroadClient,string,string,Option[bool]	proc postLicense(client: GumroadClient; productId, licenseKey: string;\n            incrementUses: Option[bool] = none(bool)): Future[GumroadLicense]		60
+nim	putLicenseEnable	gumroad/licenses.html#putLicenseEnable,GumroadClient,string,string	proc putLicenseEnable(client: GumroadClient; productId, licenseKey: string): Future[\n    GumroadLicense]		76
+nim	putLicenseDisable	gumroad/licenses.html#putLicenseDisable,GumroadClient,string,string	proc putLicenseDisable(client: GumroadClient; productId, licenseKey: string): Future[\n    GumroadLicense]		89
+nim	putLicenseDecrementUses	gumroad/licenses.html#putLicenseDecrementUses,GumroadClient,string,string	proc putLicenseDecrementUses(client: GumroadClient; productId, licenseKey: string): Future[\n    GumroadLicense]		102

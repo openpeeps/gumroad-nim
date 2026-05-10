@@ -14,16 +14,19 @@ nim	GumroadClientError	gumroad/api.html#GumroadClientError	object GumroadClientE
 nim	getAuthorizationUrl	gumroad/api.html#getAuthorizationUrl,string,string,seq[GumroadScope],string	proc getAuthorizationUrl(clientId, redirectUri: string; scopes: seq[GumroadScope];\n                    state = ""): string		68
 nim	exchangeCodeForToken	gumroad/api.html#exchangeCodeForToken,string,string,string,string	proc exchangeCodeForToken(clientId, clientSecret, code, redirectUri: string): Future[\n    JsonNode]		81
 nim	refreshAccessToken	gumroad/api.html#refreshAccessToken,string,string,string	proc refreshAccessToken(clientId, clientSecret, refreshToken: string): Future[\n    JsonNode]		101
-nim	`$`	gumroad/api.html#$,QueryTable	proc `$`(query: QueryTable): string		121
+nim	`$`	gumroad/api.html#$,QueryTable	proc `$`(query: var QueryTable): string		121
 nim	configureOAuth	gumroad/api.html#configureOAuth,GumroadClient,string,string	proc configureOAuth(client: GumroadClient; clientId, clientSecret: string)		127
 nim	setTokens	gumroad/api.html#setTokens,GumroadClient,string,string,Option[int]	proc setTokens(client: GumroadClient; accessToken, refreshToken: string;\n          expiresIn: Option[int] = none(int))		132
 nim	addAccessToken	gumroad/api.html#addAccessToken,QueryTable,GumroadClient	proc addAccessToken(query: var QueryTable; client: GumroadClient)		140
-nim	httpGet	gumroad/api.html#httpGet,GumroadClient,string,QueryTable	proc httpGet(client: GumroadClient; endpoint: string; query: QueryTable): Future[\n    AsyncResponse]		171
-nim	httpGet	gumroad/api.html#httpGet,GumroadClient,string	proc httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]		184
-nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string,T	proc httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[\n    AsyncResponse]		197
-nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string	proc httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]		210
-nim	httpDelete	gumroad/api.html#httpDelete,GumroadClient,string	proc httpDelete(client: GumroadClient; endpoint: string): Future[AsyncResponse]		223
-nim	httpPut	gumroad/api.html#httpPut,GumroadClient,string,T	proc httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[\n    AsyncResponse]		236
-nim	initGumroadClient	gumroad/api.html#initGumroadClient	proc initGumroadClient(): GumroadClient		249
-nimgrp	httppost	gumroad/api.html#httpPost-procs-all	proc		197
+nim	httpGet	gumroad/api.html#httpGet,GumroadClient,string,QueryTable	proc httpGet(client: GumroadClient; endpoint: string; query: var QueryTable): Future[\n    AsyncResponse]		171
+nim	httpGet	gumroad/api.html#httpGet,GumroadClient,string	proc httpGet(client: GumroadClient; endpoint: string): Future[AsyncResponse]		183
+nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string,T	proc httpPost[T](client: GumroadClient; endpoint: string; body: T): Future[\n    AsyncResponse]		196
+nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string	proc httpPost(client: GumroadClient; endpoint: string): Future[AsyncResponse]		209
+nim	httpPost	gumroad/api.html#httpPost,GumroadClient,string,QueryTable	proc httpPost(client: GumroadClient; endpoint: string; query: var QueryTable): Future[\n    AsyncResponse]		222
+nim	httpDelete	gumroad/api.html#httpDelete,GumroadClient,string	proc httpDelete(client: GumroadClient; endpoint: string): Future[AsyncResponse]		234
+nim	httpPut	gumroad/api.html#httpPut,GumroadClient,string,T	proc httpPut[T](client: GumroadClient; endpoint: string; body: T): Future[\n    AsyncResponse]		247
+nim	httpPut	gumroad/api.html#httpPut,GumroadClient,string,QueryTable	proc httpPut(client: GumroadClient; endpoint: string; query: var QueryTable): Future[\n    AsyncResponse]		260
+nim	initGumroadClient	gumroad/api.html#initGumroadClient	proc initGumroadClient(): GumroadClient		271
+nimgrp	httpput	gumroad/api.html#httpPut-procs-all	proc		247
+nimgrp	httppost	gumroad/api.html#httpPost-procs-all	proc		196
 nimgrp	httpget	gumroad/api.html#httpGet-procs-all	proc		170
