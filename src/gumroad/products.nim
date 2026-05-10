@@ -4,7 +4,7 @@
 #          Made by Humans from OpenPeeps
 #          https://github.com/openpeeps/gumroad-nim
 
-import std/[options, strformat, uri]
+import std/[strformat, uri]
 import ./api
 
 type

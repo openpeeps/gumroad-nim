@@ -118,7 +118,7 @@ proc refreshAccessToken*(
 #
 # Gumroad API helper functions
 #
-proc `$`*(query: QueryTable): string =
+proc `$`*(query: var QueryTable): string =
   ## Convert `query` QueryTable to string
   if query.len > 0:
     add result, "?"
@@ -168,11 +168,10 @@ proc tryAutoRefresh(client: GumroadClient): Future[bool] {.async.} =
   return true
 
 proc httpGet*(client: GumroadClient, endpoint: string,
-              query: QueryTable): Future[AsyncResponse] {.async.} =
+              query: var QueryTable): Future[AsyncResponse] {.async.} =
   ## GET with automatic token refresh on 401.
-  var q = query
-  addAccessToken(q, client)
-  let url = client.baseUri & endpoint & $q
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
   result = await client.client.get(url)
 
   if result.code == Http401 and await client.tryAutoRefresh():
@@ -183,9 +182,9 @@ proc httpGet*(client: GumroadClient, endpoint: string,
 
 proc httpGet*(client: GumroadClient, endpoint: string): Future[AsyncResponse] {.async.} =
   ## GET with automatic token refresh on 401.
-  var q = initOrderedTable[string, string]()
-  addAccessToken(q, client)
-  let url = client.baseUri & endpoint & $q
+  var query = initOrderedTable[string, string]()
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
   result = await client.client.get(url)
 
   if result.code == Http401 and await client.tryAutoRefresh():
@@ -196,9 +195,9 @@ proc httpGet*(client: GumroadClient, endpoint: string): Future[AsyncResponse] {.
 
 proc httpPost*[T](client: GumroadClient, endpoint: string, body: T): Future[AsyncResponse] {.async.} =
   ## POST with automatic token refresh on 401.
-  var q = initOrderedTable[string, string]()
-  addAccessToken(q, client)
-  let url = client.baseUri & endpoint & $q
+  var query = initOrderedTable[string, string]()
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
   result = await client.client.post(url, json.toJson(body))
 
   if result.code == Http401 and await client.tryAutoRefresh():
@@ -209,9 +208,9 @@ proc httpPost*[T](client: GumroadClient, endpoint: string, body: T): Future[Asyn
 
 proc httpPost*(client: GumroadClient, endpoint: string): Future[AsyncResponse] {.async.} =
   ## POST with automatic token refresh on 401.
-  var q = initOrderedTable[string, string]()
-  addAccessToken(q, client)
-  let url = client.baseUri & endpoint & $q
+  var query = initOrderedTable[string, string]()
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
   result = await client.client.post(url)
 
   if result.code == Http401 and await client.tryAutoRefresh():
@@ -220,11 +219,23 @@ proc httpPost*(client: GumroadClient, endpoint: string): Future[AsyncResponse] {
     let retryUrl = client.baseUri & endpoint & $retryQ
     result = await client.client.post(retryUrl)
 
+proc httpPost*(client: GumroadClient, endpoint: string, query: var QueryTable): Future[AsyncResponse] {.async.} =
+  ## POST with automatic token refresh on 401.
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
+  result = await client.client.post(url)
+
+  if result.code == Http401 and await client.tryAutoRefresh():
+    var retryQ = query
+    addAccessToken(retryQ, client)
+    let retryUrl = client.baseUri & endpoint & $retryQ
+    result = await client.client.post(retryUrl)
+
 proc httpDelete*(client: GumroadClient, endpoint: string): Future[AsyncResponse] {.async.} =
   ## DELETE with automatic token refresh on 401.
-  var q = initOrderedTable[string, string]()
-  addAccessToken(q, client)
-  let url = client.baseUri & endpoint & $q
+  var query = initOrderedTable[string, string]()
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
   result = await client.client.request(url, httpMethod = HttpDelete)
 
   if result.code == Http401 and await client.tryAutoRefresh():
@@ -235,9 +246,9 @@ proc httpDelete*(client: GumroadClient, endpoint: string): Future[AsyncResponse]
 
 proc httpPut*[T](client: GumroadClient, endpoint: string, body: T): Future[AsyncResponse] {.async.} =
   ## PUT with automatic token refresh on 401.
-  var q = initOrderedTable[string, string]()
-  addAccessToken(q, client)
-  let url = client.baseUri & endpoint & $q
+  var query = initOrderedTable[string, string]()
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
   result = await client.client.request(url, httpMethod = HttpPut, body = json.toJson(body))
 
   if result.code == Http401 and await client.tryAutoRefresh():
@@ -245,6 +256,17 @@ proc httpPut*[T](client: GumroadClient, endpoint: string, body: T): Future[Async
     addAccessToken(retryQ, client)
     let retryUrl = client.baseUri & endpoint & $retryQ
     result = await client.client.request(retryUrl, httpMethod = HttpPut, body = json.toJson(body))
+
+proc httpPut*(client: GumroadClient, endpoint: string, query: var QueryTable): Future[AsyncResponse] {.async.} =
+  ## PUT with automatic token refresh on 401.
+  addAccessToken(query, client)
+  let url = client.baseUri & endpoint & $query
+  result = await client.client.request(url, httpMethod = HttpPut)
+
+  if result.code == Http401 and await client.tryAutoRefresh():
+    addAccessToken(query, client)
+    let retryUrl = client.baseUri & endpoint & $query
+    result = await client.client.request(retryUrl, httpMethod = HttpPut)
 
 proc initGumroadClient*: GumroadClient =
   ## Creates a new `GumroadClient` with the provided API key. The API key is included in the Authorization header as
